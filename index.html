@@ -302,7 +302,7 @@ body.modern{--surface:light-dark(#fff,#11162a);--soft:light-dark(#e8edff,#1b2650
         <li>เป็นเครื่องมือช่วยถอดปริมาณ ไม่ใช่การออกแบบ ใช้ขนาดและระยะตามแบบเป็นหลัก</li>
       </ul>
     </details>
-    <p class="foot">ค่าเริ่มต้นในแต่ละช่องเป็นตัวอย่าง แก้ได้ทุกช่อง ค่าที่กรอกจำไว้ในเครื่องนี้ · <span id="ver">v1.1.6</span></p>
+    <p class="foot">ค่าเริ่มต้นในแต่ละช่องเป็นตัวอย่าง แก้ได้ทุกช่อง ค่าที่กรอกจำไว้ในเครื่องนี้ · <span id="ver">v1.1.7</span></p>
   </section>
   <section id="calc" aria-label="เครื่องคิดเลข">
     <div class="disp"><div id="cind"></div><div id="cx"></div><button id="cv" title="แตะเพื่อคัดลอก">0</button></div>
@@ -1484,7 +1484,7 @@ $('cv').onclick = () => { const t = $('cv').textContent.replace(/,/g, ''); (navi
 $('hb').onclick = () => { $('hist').hidden = false; $('hx').focus(); };
 $('hx').onclick = () => { $('hist').hidden = true; };
 // เวอร์ชันแอป: แก้เลขและวันที่ตรงนี้เมื่อออกรุ่นใหม่
-const APP_VERSION = '1.1.6', APP_DATE = '24 ธ.ค. 2026';
+const APP_VERSION = '1.1.7', APP_DATE = '24 ธ.ค. 2026';
 $('abv').textContent = APP_VERSION; $('abd').textContent = APP_DATE;
 $('abt').onclick = () => { $('about').hidden = false; $('abx').focus(); };
 $('abx').onclick = () => { $('about').hidden = true; $('abt').focus(); };
@@ -2186,8 +2186,11 @@ function drawWater(x, pr, t, o) {
     }
     // ผิวน้ำ: วาดทึบบนผืนแยกแล้วค่อยซ้อนแบบโปร่ง จะได้ไม่เห็นรอยต่อ
     waterCv = waterCv || document.createElement('canvas');
-    waterCv.width = o.W * o.dpr; waterCv.height = o.H * o.dpr;
-    const g = waterCv.getContext('2d'); g.setTransform(o.dpr, 0, 0, o.dpr, 0, 0);
+    const ww = Math.round(o.W * o.dpr), wh = Math.round(o.H * o.dpr);
+    if (waterCv.width !== ww || waterCv.height !== wh) { waterCv.width = ww; waterCv.height = wh; }
+    const g = waterCv.getContext('2d');
+    if (g && ww && wh) {
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, ww, wh); g.setTransform(o.dpr, 0, 0, o.dpr, 0, 0);
     const nx = 72, ny = 24, pt = Array.from({ length: nx + 1 }, (_, i) => Array.from({ length: ny + 1 }, (_, j) => { const px = x0 + (x1 - x0) * i / nx, py = y0 + (y1 - y0) * j / ny; return [px, py, h + wave(px, py)[0]]; }));
     // ทิศมองและแสงในพิกัดโลก
     const V = [o.sy * o.cp, o.cy * o.cp, o.sp], Ld = [-.35, .45, .82], Hv = V.map((c, i) => c + Ld[i]), hn = Math.hypot(...Hv);
@@ -2201,7 +2204,9 @@ function drawWater(x, pr, t, o) {
       const mix = (a, b) => Math.round(Math.min(a + (b - a) * fr + 235 * sp, 255)), col = `rgb(${mix(14, 186)},${mix(116, 228)},${mix(158, 250)})`;
       poly(g, q, col); g.strokeStyle = col; g.lineWidth = .8; g.stroke();
     }
-    x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = .7; x.drawImage(waterCv, 0, 0); x.restore();
+    // ถ้า Safari ปฏิเสธการวาดผืนน้ำ (หน่วยความจำรูปเต็ม) ข้ามผิวน้ำไป ไม่ให้ทั้งแอปค้าง
+    try { x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = .7; x.drawImage(waterCv, 0, 0); } catch (e) {} finally { x.restore(); }
+    }
   }
   if (h > 0) for (const [p, q, nx, ny] of sides) {
     const len = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.min(Math.ceil(len / 170), 110), off = ny ? (ny < 0 ? 700 : 2600) : (nx < 0 ? 0 : 1900);
@@ -2269,7 +2274,11 @@ function drawWater(x, pr, t, o) {
 function draw3d() {
   const cv = $('v3'), sc = V3.sc; if (!cv || !sc) return;
   const dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
-  cv.width = W * dpr; cv.height = H * dpr;
+  // กรอบรูปถูกซ่อนหรือพับอยู่ (กว้างหรือสูงเป็น 0) ไม่ต้องวาด
+  if (!W || !H) return;
+  // ตั้งขนาดใหม่เฉพาะตอนเปลี่ยน: iPad รุ่นเก่าจองหน่วยความจำใหม่ทุกครั้งที่ตั้ง แล้วค้างเมื่อใช้ไปนานๆ
+  const cw = Math.round(W * dpr), ch = Math.round(H * dpr);
+  if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
   const x = cv.getContext('2d'); if (!x) return; x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
   const col = colors();
   // กรอบรวมของฉาก
