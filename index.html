@@ -302,7 +302,7 @@ body.modern{--surface:light-dark(#fff,#11162a);--soft:light-dark(#e8edff,#1b2650
         <li>เป็นเครื่องมือช่วยถอดปริมาณ ไม่ใช่การออกแบบ ใช้ขนาดและระยะตามแบบเป็นหลัก</li>
       </ul>
     </details>
-    <p class="foot">ค่าเริ่มต้นในแต่ละช่องเป็นตัวอย่าง แก้ได้ทุกช่อง ค่าที่กรอกจำไว้ในเครื่องนี้</p>
+    <p class="foot">ค่าเริ่มต้นในแต่ละช่องเป็นตัวอย่าง แก้ได้ทุกช่อง ค่าที่กรอกจำไว้ในเครื่องนี้ · <span id="ver">v1.1.5</span></p>
   </section>
   <section id="calc" aria-label="เครื่องคิดเลข">
     <div class="disp"><div id="cind"></div><div id="cx"></div><button id="cv" title="แตะเพื่อคัดลอก">0</button></div>
@@ -1481,7 +1481,7 @@ $('cv').onclick = () => { const t = $('cv').textContent.replace(/,/g, ''); (navi
 $('hb').onclick = () => { $('hist').hidden = false; $('hx').focus(); };
 $('hx').onclick = () => { $('hist').hidden = true; };
 // เวอร์ชันแอป: แก้เลขและวันที่ตรงนี้เมื่อออกรุ่นใหม่
-const APP_VERSION = '1.1.4', APP_DATE = '24 ธ.ค. 2026';
+const APP_VERSION = '1.1.5', APP_DATE = '24 ธ.ค. 2026';
 $('abv').textContent = APP_VERSION; $('abd').textContent = APP_DATE;
 $('abt').onclick = () => { $('about').hidden = false; $('abx').focus(); };
 $('abx').onclick = () => { $('about').hidden = true; $('abt').focus(); };

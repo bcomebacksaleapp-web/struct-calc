@@ -1,6 +1,6 @@
 // Service worker: keeps the app's files on the device so it opens offline after the first visit.
 // BUMP `VERSION` every time any cached file changes, otherwise installed copies keep the old files.
-const VERSION = 'struct-1.1.4-old-ios';
+const VERSION = 'struct-1.1.5';
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener('install', (e) => {
@@ -19,7 +19,8 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    fetch(e.request)
+    // หน้าเว็บโหลดใหม่จากเน็ตเสมอ ไม่ใช้ของเก่าที่ Safari เก็บไว้
+    (e.request.mode === 'navigate' ? fetch(e.request.url, { cache: 'no-store' }) : fetch(e.request))
       .then((res) => {
         if (res.ok && new URL(e.request.url).origin === location.origin) {
           const copy = res.clone();
