@@ -302,7 +302,7 @@ body.modern{--surface:light-dark(#fff,#11162a);--soft:light-dark(#e8edff,#1b2650
         <li>เป็นเครื่องมือช่วยถอดปริมาณ ไม่ใช่การออกแบบ ใช้ขนาดและระยะตามแบบเป็นหลัก</li>
       </ul>
     </details>
-    <p class="foot">ค่าเริ่มต้นในแต่ละช่องเป็นตัวอย่าง แก้ได้ทุกช่อง ค่าที่กรอกจำไว้ในเครื่องนี้ · <span id="ver">v1.1.7</span></p>
+    <p class="foot">ค่าเริ่มต้นในแต่ละช่องเป็นตัวอย่าง แก้ได้ทุกช่อง ค่าที่กรอกจำไว้ในเครื่องนี้ · <span id="ver">v1.1.8</span></p>
   </section>
   <section id="calc" aria-label="เครื่องคิดเลข">
     <div class="disp"><div id="cind"></div><div id="cx"></div><button id="cv" title="แตะเพื่อคัดลอก">0</button></div>
@@ -839,23 +839,45 @@ P.push({
 });
 // ระบบดับเพลิง: Q = จำนวนหัว × K × √P (gpm สหรัฐ) ; ปริมาณน้ำใช้ได้ดึงจากหน้าจำลองน้ำในบ่อ (ไม่นับบ่อพักและน้ำก้นบ่อ)
 const GPM = 3.785411784; // ลิตรต่อแกลลอนสหรัฐ
+// ค่าเริ่มต้นตามรายการคำนวณสปริงเกอร์ TKL Ayutthaya (wet system) ที่วิศวกรเครื่องกล (สย.) เซ็นรับรอง
+// แผ่นนั้นแปลง 750 gpm = 2,664 ลิตร/นาที และบ่อ 2,664 × 30 = 79,920 ลิตร ≈ 80 m³ จึงตั้ง lpm และ tcap ตามแผ่นนั้น
+const TKL = { n: 12, k: 8, p: 50, hose: 0, pump: 750, dur: 30, area: 9.3, lpm: 2664, tcap: 80 };
 function fireOf(f) {
   const q = P.find(x => x.id === 'ugwt'), t = tankOf(numVals(q, valsOf(q)).v);
-  const spr = f.n * f.k * Math.sqrt(Math.max(f.p, 0)), dem = spr + f.hose, lpm = f.pump * GPM;
-  const need = lpm * f.dur / 1000, needD = dem * GPM * f.dur / 1000, dead = t.net * Math.min(f.dead, t.hc) / 1e9;
+  const spr = f.n * f.k * Math.sqrt(Math.max(f.p, 0)), dem = spr + f.hose, lpmUS = f.pump * GPM, lpm = f.lpm > 0 ? f.lpm : lpmUS;
+  const need = lpm * f.dur / 1000, needUS = lpmUS * f.dur / 1000, needD = dem * GPM * f.dur / 1000, dead = t.net * Math.min(f.dead, t.hc) / 1e9;
   const inMain = Math.max(t.V - t.sump, 0), use = Math.max(inMain - dead, 0), cap = Math.max(t.net * t.hc / 1e9 - dead, 0);
-  const lvNeed = Math.min(f.dead, t.hc) + need * 1e9 / t.net, lvOk = t.pc > f.minpc + 1e-6;
-  return { t, spr, dem, lpm, need, needD, dead, use, cap, lvNeed, min: lpm > 0 ? use * 1000 / lpm : 0, pumpOk: f.pump >= dem, lvOk, minpc: f.minpc, ok: use >= need && f.pump >= dem && lvOk };
+  const lvNeed = Math.min(f.dead, t.hc) + need * 1e9 / t.net, lvOk = t.pc > f.minpc + 1e-6, pumpOk = f.pump >= dem;
+  const sheet = f.basis !== 'tank', tankOk = f.tcap >= need - 1e-9;
+  const ok = sheet ? pumpOk && tankOk : use >= need && pumpOk && lvOk;
+  return { t, spr, dem, lpm, lpmUS, need, needUS, needD, dead, use, cap, lvNeed, min: lpm > 0 ? use * 1000 / lpm : 0, pumpOk, lvOk, minpc: f.minpc, sheet, tankOk, ok };
 }
 P.push({
   id: 'ugfp', g: 'ug', t: 'สปริงเกอร์ดับเพลิง', fx: 'Q = หัวที่ทำงาน × K × √P ; น้ำที่ต้องมี = อัตราปั๊ม × เวลา',
-  fields: [num('n', 'หัวสปริงเกอร์ที่ทำงานพร้อมกัน', 'หัว', 12), num('k', 'K factor', '', 8), num('p', 'แรงดันที่หัวปลายสุด', 'psi', 50), num('hose', 'สายฉีดน้ำดับเพลิง (hose)', 'gpm', 0),
-    num('pump', 'ปั๊มดับเพลิง', 'gpm', 750), num('dur', 'เวลาที่ต้องจ่ายน้ำ', 'นาที', 30), num('area', 'พื้นที่ต่อหัว', 'm²', 9.3), num('dead', 'น้ำก้นบ่อที่ดูดไม่ได้ (สูง)', 'mm', 150), num('minpc', 'เตือนเมื่อระดับน้ำไม่เกิน', '%', 75)],
+  fields: [sel('basis', 'ตรวจผ่านตาม', 'sheet', [ch('sheet', 'รายการคำนวณ TKL (สย. รับรอง)'), ch('tank', 'น้ำในบ่อจริง (หน้าจำลองน้ำ)')]),
+    num('n', 'หัวสปริงเกอร์ที่ทำงานพร้อมกัน', 'หัว', TKL.n), num('k', 'K factor', '', TKL.k), num('p', 'แรงดันที่หัวปลายสุด', 'psi', TKL.p), num('hose', 'สายฉีดน้ำดับเพลิง (hose)', 'gpm', TKL.hose),
+    num('pump', 'ปั๊มดับเพลิง', 'gpm', TKL.pump), num('lpm', 'ปั๊ม ลิตร/นาที ตามรายการคำนวณ (0 = แปลงจาก gpm)', 'ลิตร/นาที', TKL.lpm), num('dur', 'เวลาที่ต้องจ่ายน้ำ', 'นาที', TKL.dur),
+    num('tcap', 'ความจุบ่อน้ำตามรายการคำนวณ', 'm³', TKL.tcap, v => v.basis !== 'tank'), num('area', 'พื้นที่ต่อหัว', 'm²', TKL.area),
+    num('dead', 'น้ำก้นบ่อที่ดูดไม่ได้ (สูง)', 'mm', 150, v => v.basis === 'tank'), num('minpc', 'เตือนเมื่อระดับน้ำไม่เกิน', '%', 75, v => v.basis === 'tank')],
   calc(v) {
     const r = fireOf(v), m3 = x => `${fm(x, 2)} m³`, mark = c => c ? '✅ ' : '❌ ';
+    const isTKL = Object.keys(TKL).every(k => Math.abs(v[k] - TKL[k]) < 1e-9);
+    const conv = v.lpm > 0 && Math.abs(r.lpm - r.lpmUS) > r.lpmUS * 0.01
+      ? [`หมายเหตุ: ถ้าแปลงแบบแกลลอนสหรัฐ (3.785 ลิตร) ${fm(v.pump)} gpm = ${fm(r.lpmUS)} ลิตร/นาที ต้องมีน้ำ ${m3(r.needUS)}`] : [];
+    const steps = [`สปริงเกอร์ = ${fm(v.n)} × ${fm(v.k, 1)} × √${fm(v.p)} = ${fm(r.spr, 2)} gpm`,
+      `ปั๊มต้องการ = ${fm(r.spr, 2)} + ${fm(v.hose)} = ${fm(r.dem, 0)} gpm ; ใช้ปั๊ม ${fm(v.pump)} gpm = ${fm(r.lpm)} ลิตร/นาที${v.lpm > 0 ? ' (ตามรายการคำนวณ)' : ''}`,
+      `ต้องมีน้ำ = ${fm(r.lpm)} × ${fm(v.dur)} นาที = ${fm(r.need * 1000)} ลิตร = ${m3(r.need)}`, ...conv];
+    if (r.sheet) {
+      return { big: ['บ่อน้ำต้องมี', fm(r.need, 2), 'm³'],
+        steps: [...steps, `บ่อตามรายการคำนวณ ${m3(v.tcap)} ${r.tankOk ? '≥' : '<'} ${m3(r.need)}`],
+        rows: [['ผลตรวจ (ตามรายการคำนวณ)', r.ok ? '✅ ผ่าน' : '❌ ไม่ผ่าน'], ['ปั๊มเทียบความต้องการ', `${mark(r.pumpOk)}${fm(v.pump)} / ${fm(r.dem, 0)} gpm`],
+          ['บ่อน้ำเทียบที่ต้องมี', `${mark(r.tankOk)}${m3(v.tcap)} / ${m3(r.need)}`], ['พื้นที่ที่หัวทำงานครอบคลุม', `${fm(v.n * v.area, 1)} m²`],
+          ...(isTKL ? [['หัวสปริงเกอร์', 'K8 upright 165°F (Table 8 wet system)'], ['ระยะติดตั้ง', 'ห่าง 2.4–3.7 m · ต่ำกว่าฝ้า 6–14 นิ้ว · ฝ้าสูง ≤ 7 m'],
+            ['ที่มาของค่า', 'รายการคำนวณสปริงเกอร์ TKL Ayutthaya (สย. เครื่องกล รับรอง)']] : []),
+          ['น้ำในบ่อตอนนี้ (หน้าจำลองน้ำ ไม่นับในผลตรวจ)', `${m3(r.use)} · ระดับ ${fm(r.t.pc, 1)}%`]], val: r.need };
+    }
     return { big: ['น้ำใช้ได้ในบ่อ', fm(r.use, 2), 'm³'],
-      steps: [`สปริงเกอร์ = ${fm(v.n)} × ${fm(v.k, 1)} × √${fm(v.p)} = ${fm(r.spr, 2)} gpm`, `รวม hose = ${fm(r.dem, 0)} gpm ; ปั๊ม ${fm(v.pump)} gpm = ${fm(r.lpm)} ลิตร/นาที`,
-        `ต้องมีน้ำ = ${fm(r.lpm)} × ${fm(v.dur)} นาที = ${m3(r.need)}`, `น้ำในบ่อตอนนี้ ระดับ ${fm(r.t.h)} mm (${fm(r.t.pc, 1)}%) หักบ่อพักและก้นบ่อ = ${m3(r.use)}`],
+      steps: [...steps, `น้ำในบ่อตอนนี้ ระดับ ${fm(r.t.h)} mm (${fm(r.t.pc, 1)}%) หักบ่อพักและก้นบ่อ = ${m3(r.use)}`],
       rows: [['ผลตรวจ', r.ok ? '✅ พอใช้งาน' : '❌ ไม่ผ่าน'], ...(r.lvOk ? [] : [['⚠️ เตือน', `ระดับน้ำ ${fm(r.t.pc, 1)}% ต้องมากกว่า ${fm(v.minpc)}%`]]), ['ระดับน้ำเทียบเกณฑ์', `${mark(r.lvOk)}${fm(r.t.pc, 1)}% / มากกว่า ${fm(v.minpc)}%`], ['ปั๊มเทียบความต้องการ', `${mark(r.pumpOk)}${fm(v.pump)} / ${fm(r.dem, 0)} gpm`],
         ['น้ำเทียบที่ต้องมี (ตามปั๊ม)', `${mark(r.use >= r.need)}${fm(r.use, 2)} / ${fm(r.need, 2)} m³`], [r.use >= r.need ? 'น้ำเหลือเกิน' : 'น้ำขาด', m3(Math.abs(r.use - r.need))],
         ['จ่ายน้ำได้นาน', `${fm(r.min, 1)} นาที (ต้องการ ${fm(v.dur)})`], ['ระดับน้ำต่ำสุดที่ต้องรักษา', r.lvNeed <= r.t.hc ? `${fm(Math.ceil(r.lvNeed))} mm (${fm(r.lvNeed / r.t.hc * 100, 1)}%)` : '❌ เกินความสูงบ่อ'],
@@ -1484,7 +1506,7 @@ $('cv').onclick = () => { const t = $('cv').textContent.replace(/,/g, ''); (navi
 $('hb').onclick = () => { $('hist').hidden = false; $('hx').focus(); };
 $('hx').onclick = () => { $('hist').hidden = true; };
 // เวอร์ชันแอป: แก้เลขและวันที่ตรงนี้เมื่อออกรุ่นใหม่
-const APP_VERSION = '1.1.7', APP_DATE = '24 ธ.ค. 2026';
+const APP_VERSION = '1.1.8', APP_DATE = '24 ธ.ค. 2026';
 $('abv').textContent = APP_VERSION; $('abd').textContent = APP_DATE;
 $('abt').onclick = () => { $('about').hidden = false; $('abx').focus(); };
 $('abx').onclick = () => { $('about').hidden = true; $('abt').focus(); };
