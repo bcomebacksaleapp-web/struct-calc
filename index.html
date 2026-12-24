@@ -295,7 +295,7 @@ body.modern{--surface:light-dark(#fff,#11162a);--soft:light-dark(#e8edff,#1b2650
     <div class="ab">
       <dl>
         <dt>เครื่องคิดเลขงานโครงสร้าง</dt><dd>เวอร์ชัน <b id="abv"></b> · <span id="abd"></span></dd>
-        <dt>มีอะไรใหม่</dt><dd><ul><li>สัดส่วนเหล็กแยกตามส่วน ในสรุปรวมทั้งบ่อ</li><li>ดินขุด / ดินถม งานฐานรากและงานใต้ดิน</li><li>Chair bar หรือลูกปูนคั่นตะแกรง และ Shear key รอยต่อพื้น</li><li>เหล็กยืนบ่อพัก และปลอกเสาใต้ดินสีเขียวพร้อมตะขอ 135°</li></ul></dd>
+        <dt>มีอะไรใหม่</dt><dd><ul><li>งานใต้ดิน: จำลองน้ำในบ่อ 3D และเช็กน้ำกับสปริงเกอร์ดับเพลิง</li><li>สัดส่วนเหล็กแยกตามส่วน ในสรุปรวมทั้งบ่อ</li><li>ดินขุด / ดินถม งานฐานรากและงานใต้ดิน</li><li>Chair bar หรือลูกปูนคั่นตะแกรง และ Shear key รอยต่อพื้น</li><li>เหล็กยืนบ่อพัก และปลอกเสาใต้ดินสีเขียวพร้อมตะขอ 135°</li></ul></dd>
         <dt>ข้อควรทราบ</dt><dd>ค่าเริ่มต้นและรูปเป็นตัวอย่างเพื่อประมาณปริมาณ ไม่ใช่แบบก่อสร้าง ให้ตรวจกับแบบและวิศวกรก่อนใช้งานจริง</dd>
         <dt>ข้อมูลของคุณ</dt><dd>ค่าที่กรอกและประวัติเก็บไว้ในเครื่องนี้เท่านั้น</dd>
       </dl>
@@ -315,7 +315,7 @@ body.modern{--surface:light-dark(#fff,#11162a);--soft:light-dark(#e8edff,#1b2650
       <div id="sbig" class="sbig"></div>
       <div class="sgrid">
         <figure id="s3d"><figcaption>รูป 3D · ลากนิ้วเพื่อหมุน · ใช้ 2 นิ้วเพื่อซูมและเลื่อน</figcaption><canvas id="v3" aria-label="ภาพ 3 มิติ หมุนได้"></canvas>
-          <div class="zb"><button id="zin" aria-label="ขยาย">+</button><button id="zout" aria-label="ย่อ">−</button><button id="zres">มุมเริ่มต้น</button><button id="vmode"></button><button id="vmetal" type="button"></button><div id="vcol" class="vc"><button id="vfold" type="button" aria-controls="vbody"></button><div id="vbody" class="vc"><div class="vr"><b>เหล็กเมน</b><span class="sw" data-k="bar" role="group" aria-label="สีเหล็กเมน"></span><label class="more"><input type="color" id="cbar" aria-label="สีอื่นของเหล็กเมน" title="สีอื่น…"></label><label class="lw">หนา <input type="range" data-k="bar" min="0.25" max="3" step="0.25" value="0.5" aria-label="ความหนาเส้นเหล็กคาน"><output></output></label></div><div class="vr"><b>เหล็กเสา</b><span class="sw" data-k="cbar" role="group" aria-label="สีเหล็กเสา"></span><label class="more"><input type="color" id="ccbar" aria-label="สีอื่นของเหล็กเสา" title="สีอื่น…"></label><label class="lw">หนา <input type="range" data-k="cbar" min="0.25" max="3" step="0.25" value="0.5" aria-label="ความหนาเส้นเหล็กเสา"><output></output></label></div><div class="vr"><b>ปลอก</b><span class="sw" data-k="stir" role="group" aria-label="สีปลอก"></span><label class="more"><input type="color" id="cstir" aria-label="สีอื่นของปลอก" title="สีอื่น…"></label><label class="lw">หนา <input type="range" data-k="stir" min="0.25" max="3" step="0.25" value="0.5" aria-label="ความหนาเส้นปลอก"><output></output></label></div><div class="vr"><b>Chair bar</b><span class="sw" data-k="chr" role="group" aria-label="สี Chair bar"></span><label class="more"><input type="color" id="cchr" aria-label="สีอื่นของ Chair bar" title="สีอื่น…"></label><label class="lw">หนา <input type="range" data-k="chr" min="0.25" max="3" step="0.25" value="0.5" aria-label="ความหนาเส้น Chair bar"><output></output></label></div><details class="tip"><summary>💡 ทริค: เหล็กไหนใช้สีอะไร</summary><ul><li><i style="background:#ff0000"></i><b>เหล็กคาน: แดง</b> เหล็กรับแรงหลัก ให้เด่นที่สุด</li><li><i style="background:#0000ff"></i><b>เหล็กเสา: น้ำเงิน</b> ตัดกับสีแดง เห็นจุดที่คานฝังเข้าเสา</li><li><i style="background:#00ff00"></i><b>ปลอก: เขียว</b> แยกจากเหล็กยาว นับวงง่าย ใช้เส้นบาง 0.5–1×</li><li>พื้นสว่างหรือจะพิมพ์ เลี่ยงเหลือง ฟ้า ขาว เพราะมองจาง</li></ul><p>เป็นคำแนะนำเพื่อให้ดูง่าย ไม่ใช่มาตรฐานงานเขียนแบบ</p><button type="button" id="crec">ใช้ชุดสีแนะนำ</button></details><button id="cdef" type="button">↺ ค่าเดิม</button></div></div><label class="tick" id="tiew"><input type="checkbox" id="vtie"> โชว์ลวดผูก</label><label class="tick"><input type="checkbox" id="spin"> หมุนอัตโนมัติ</label><label class="tick" id="realw" hidden><input type="checkbox" id="real"> ไม้แบบเหมือนจริง</label><label class="spd" for="spd">ความเร็ว <select id="spd"><option value="0.25">x0.25</option><option value="0.5">x0.5</option><option value="1">x1</option><option value="2">x2</option></select></label></div></figure>
+          <div class="zb"><button id="zin" aria-label="ขยาย">+</button><button id="zout" aria-label="ย่อ">−</button><button id="zres">มุมเริ่มต้น</button><button id="vmode"></button><button id="vmetal" type="button"></button><div id="vcol" class="vc"><button id="vfold" type="button" aria-controls="vbody"></button><div id="vbody" class="vc"><div class="vr"><b>เหล็กเมน</b><span class="sw" data-k="bar" role="group" aria-label="สีเหล็กเมน"></span><label class="more"><input type="color" id="cbar" aria-label="สีอื่นของเหล็กเมน" title="สีอื่น…"></label><label class="lw">หนา <input type="range" data-k="bar" min="0.25" max="3" step="0.25" value="0.5" aria-label="ความหนาเส้นเหล็กคาน"><output></output></label></div><div class="vr"><b>เหล็กเสา</b><span class="sw" data-k="cbar" role="group" aria-label="สีเหล็กเสา"></span><label class="more"><input type="color" id="ccbar" aria-label="สีอื่นของเหล็กเสา" title="สีอื่น…"></label><label class="lw">หนา <input type="range" data-k="cbar" min="0.25" max="3" step="0.25" value="0.5" aria-label="ความหนาเส้นเหล็กเสา"><output></output></label></div><div class="vr"><b>ปลอก</b><span class="sw" data-k="stir" role="group" aria-label="สีปลอก"></span><label class="more"><input type="color" id="cstir" aria-label="สีอื่นของปลอก" title="สีอื่น…"></label><label class="lw">หนา <input type="range" data-k="stir" min="0.25" max="3" step="0.25" value="0.5" aria-label="ความหนาเส้นปลอก"><output></output></label></div><div class="vr"><b>Chair bar</b><span class="sw" data-k="chr" role="group" aria-label="สี Chair bar"></span><label class="more"><input type="color" id="cchr" aria-label="สีอื่นของ Chair bar" title="สีอื่น…"></label><label class="lw">หนา <input type="range" data-k="chr" min="0.25" max="3" step="0.25" value="0.5" aria-label="ความหนาเส้น Chair bar"><output></output></label></div><details class="tip"><summary>💡 ทริค: เหล็กไหนใช้สีอะไร</summary><ul><li><i style="background:#ff0000"></i><b>เหล็กคาน: แดง</b> เหล็กรับแรงหลัก ให้เด่นที่สุด</li><li><i style="background:#0000ff"></i><b>เหล็กเสา: น้ำเงิน</b> ตัดกับสีแดง เห็นจุดที่คานฝังเข้าเสา</li><li><i style="background:#00ff00"></i><b>ปลอก: เขียว</b> แยกจากเหล็กยาว นับวงง่าย ใช้เส้นบาง 0.5–1×</li><li>พื้นสว่างหรือจะพิมพ์ เลี่ยงเหลือง ฟ้า ขาว เพราะมองจาง</li></ul><p>เป็นคำแนะนำเพื่อให้ดูง่าย ไม่ใช่มาตรฐานงานเขียนแบบ</p><button type="button" id="crec">ใช้ชุดสีแนะนำ</button></details><button id="cdef" type="button">↺ ค่าเดิม</button></div></div><label class="tick" id="tiew"><input type="checkbox" id="vtie"> โชว์ลวดผูก</label><label class="tick" id="sprw" hidden><input type="checkbox" id="spr" checked> แสดงสปริงเกอร์</label><label class="tick"><input type="checkbox" id="spin"> หมุนอัตโนมัติ</label><label class="tick" id="realw" hidden><input type="checkbox" id="real"> ไม้แบบเหมือนจริง</label><label class="spd" for="spd">ความเร็ว <select id="spd"><option value="0.25">x0.25</option><option value="0.5">x0.5</option><option value="1">x1</option><option value="2">x2</option></select></label></div></figure>
         <figure id="s2d"><figcaption>รูป 2D</figcaption><svg id="s2dsvg" viewBox="0 0 320 150"></svg></figure>
       </div>
       <h3>ผลลัพธ์</h3><table id="sres" class="stab"></table>
@@ -779,6 +779,59 @@ P.push({
         ...(D > 1500 ? [['ข้อควรระวัง', 'ขุดลึกเกิน 1.5 m ให้วิศวกรตรวจลาดบ่อ/ค้ำยัน และการระบายน้ำ']] : [])], val: Vx };
   }
 });
+// จำลองน้ำในบ่อ: ระดับ % ของความสูงใส (ผิวพื้นล่าง ถึง ใต้พื้นบน) ; หักเสาส่วนที่อยู่ในบ่อ
+const UG_XS = L => [150, L / 2, L - 150], UG_YS = W => [150, W - 150];
+function tankOf(v) {
+  const of = id => { const q = P.find(x => x.id === id); return numVals(q, valsOf(q)).v; }, b = of('ugb'), w = of('ugw'), c = of('ugc');
+  const x0 = w.tw, x1 = w.L - w.tw, y0 = w.tw, y1 = w.W - w.tw, hc = w.H - w.tt;
+  const cols = [];
+  for (const x of UG_XS(w.L)) for (const y of UG_YS(w.W)) {
+    const a = Math.max(x - c.b / 2, x0), a2 = Math.min(x + c.b / 2, x1), d = Math.max(y - c.h / 2, y0), d2 = Math.min(y + c.h / 2, y1);
+    if (a2 > a && d2 > d) cols.push([a, d, a2 - a, d2 - d]);
+  }
+  const net = (x1 - x0) * (y1 - y0) - cols.reduce((a, q) => a + q[2] * q[3], 0), sump = b.sump === '1' ? b.si * b.si * b.sd / 1e9 : 0;
+  const clamp = z => Math.min(Math.max(z, 0), hc);
+  const h = v.by === 'q' ? clamp((v.q - sump) * 1e9 / net) : v.by === 'mm' ? clamp(v.mm) : clamp(hc * v.lv / 100);
+  const main = net * h / 1e9, full = net * hc / 1e9 + sump, V = v.by === 'q' ? Math.min(Math.max(v.q, 0), full) : main + sump;
+  return { b, w, x0, x1, y0, y1, hc, h, cols, net, sump, main, full, V, pc: hc > 0 ? h / hc * 100 : 0 };
+}
+P.push({
+  id: 'ugwt', g: 'ug', t: 'จำลองน้ำในบ่อ', fx: 'น้ำ = (พื้นที่ในบ่อ − เสา) × ระดับน้ำ + บ่อพัก',
+  fields: [sel('by', 'กรอกน้ำแบบ', 'pc', [ch('pc', 'ระดับ %'), ch('q', 'ปริมาณ m³'), ch('mm', 'วัดระดับน้ำ (mm)')]),
+    num('lv', 'ระดับน้ำ (% ของความสูงภายใน)', '%', 70, v => v.by === 'pc'), num('q', 'ปริมาณน้ำ', 'm³', 30, v => v.by === 'q'), num('mm', 'ระดับน้ำวัดจากผิวพื้นล่าง', 'mm', 1000, v => v.by === 'mm')],
+  calc(v) {
+    const t = tankOf(v), m3 = x => `${fm(x, 2)} m³`;
+    return { big: ['ปริมาณน้ำ', fm(t.V, 2), 'm³'],
+      steps: [`ภายในบ่อ ${fm(t.x1 - t.x0)} × ${fm(t.y1 - t.y0)} mm ; สูงใส ${fm(t.hc)} mm ; พื้นที่ผิวน้ำ ${fm(t.net / 1e6, 2)} m²`, `ระดับน้ำ ${fm(t.h)} mm = ${fm(t.pc, 1)}%`, `น้ำ = บ่อหลัก ${fm(Math.min(t.main, t.V), 2)} + บ่อพัก ${fm(Math.min(t.sump, t.V), 2)} = ${m3(t.V)}`],
+      rows: [['ปริมาณน้ำ', `${fm(t.V * 1000)} ลิตร`], ['ระดับน้ำ', `${fm(t.h)} mm (${fm(t.pc, 1)}%)`], ['ว่างเหนือผิวน้ำ', `${fm(t.hc - t.h)} mm`], ['ความจุเต็มบ่อ (100%)', m3(t.full)], ['เติมได้อีก', m3(Math.max(t.full - t.V, 0))],
+        ['น้ำหนักน้ำ', `${fm(t.V, 1)} ตัน`], ['ระดับน้ำเปลี่ยน 100 mm', m3(t.net * 100 / 1e9)], ...(() => { const q = P.find(x => x.id === 'ugfp'), r = fireOf(numVals(q, valsOf(q)).v); return [['พอสำหรับดับเพลิง', `${r.ok ? '✅ พอ' : '❌ ไม่พอ'} (ใช้ได้ ${fm(r.use, 2)} / ต้องมี ${fm(r.need, 2)} m³)`]]; })(), ...(v.by === 'q' && v.q > t.full ? [['เกินความจุ', `${m3(v.q - t.full)} (คิดเท่าความจุ)`]] : [])], val: t.V };
+  }
+});
+// ระบบดับเพลิง: Q = จำนวนหัว × K × √P (gpm สหรัฐ) ; ปริมาณน้ำใช้ได้ดึงจากหน้าจำลองน้ำในบ่อ (ไม่นับบ่อพักและน้ำก้นบ่อ)
+const GPM = 3.785411784; // ลิตรต่อแกลลอนสหรัฐ
+function fireOf(f) {
+  const q = P.find(x => x.id === 'ugwt'), t = tankOf(numVals(q, valsOf(q)).v);
+  const spr = f.n * f.k * Math.sqrt(Math.max(f.p, 0)), dem = spr + f.hose, lpm = f.pump * GPM;
+  const need = lpm * f.dur / 1000, needD = dem * GPM * f.dur / 1000, dead = t.net * Math.min(f.dead, t.hc) / 1e9;
+  const inMain = Math.max(t.V - t.sump, 0), use = Math.max(inMain - dead, 0), cap = Math.max(t.net * t.hc / 1e9 - dead, 0);
+  const lvNeed = Math.min(f.dead, t.hc) + need * 1e9 / t.net;
+  return { t, spr, dem, lpm, need, needD, dead, use, cap, lvNeed, min: lpm > 0 ? use * 1000 / lpm : 0, pumpOk: f.pump >= dem, ok: use >= need && f.pump >= dem };
+}
+P.push({
+  id: 'ugfp', g: 'ug', t: 'สปริงเกอร์ดับเพลิง', fx: 'Q = หัวที่ทำงาน × K × √P ; น้ำที่ต้องมี = อัตราปั๊ม × เวลา',
+  fields: [num('n', 'หัวสปริงเกอร์ที่ทำงานพร้อมกัน', 'หัว', 10), num('k', 'K factor', '', 5.6), num('p', 'แรงดันที่หัวปลายสุด', 'psi', 20), num('hose', 'สายฉีดน้ำดับเพลิง (hose)', 'gpm', 0),
+    num('pump', 'ปั๊มดับเพลิง', 'gpm', 500), num('dur', 'เวลาที่ต้องจ่ายน้ำ', 'นาที', 60), num('area', 'พื้นที่ต่อหัว', 'm²', 12), num('dead', 'น้ำก้นบ่อที่ดูดไม่ได้ (สูง)', 'mm', 150)],
+  calc(v) {
+    const r = fireOf(v), m3 = x => `${fm(x, 2)} m³`, mark = c => c ? '✅ ' : '❌ ';
+    return { big: ['น้ำใช้ได้ในบ่อ', fm(r.use, 2), 'm³'],
+      steps: [`สปริงเกอร์ = ${fm(v.n)} × ${fm(v.k, 1)} × √${fm(v.p)} = ${fm(r.spr, 2)} gpm`, `รวม hose = ${fm(r.dem, 0)} gpm ; ปั๊ม ${fm(v.pump)} gpm = ${fm(r.lpm)} ลิตร/นาที`,
+        `ต้องมีน้ำ = ${fm(r.lpm)} × ${fm(v.dur)} นาที = ${m3(r.need)}`, `น้ำในบ่อตอนนี้ ระดับ ${fm(r.t.h)} mm (${fm(r.t.pc, 1)}%) หักบ่อพักและก้นบ่อ = ${m3(r.use)}`],
+      rows: [['ผลตรวจ', r.ok ? '✅ พอใช้งาน' : '❌ ไม่พอ'], ['ปั๊มเทียบความต้องการ', `${mark(r.pumpOk)}${fm(v.pump)} / ${fm(r.dem, 0)} gpm`],
+        ['น้ำเทียบที่ต้องมี (ตามปั๊ม)', `${mark(r.use >= r.need)}${fm(r.use, 2)} / ${fm(r.need, 2)} m³`], [r.use >= r.need ? 'น้ำเหลือเกิน' : 'น้ำขาด', m3(Math.abs(r.use - r.need))],
+        ['จ่ายน้ำได้นาน', `${fm(r.min, 1)} นาที (ต้องการ ${fm(v.dur)})`], ['ระดับน้ำต่ำสุดที่ต้องรักษา', r.lvNeed <= r.t.hc ? `${fm(Math.ceil(r.lvNeed))} mm (${fm(r.lvNeed / r.t.hc * 100, 1)}%)` : '❌ เกินความสูงบ่อ'],
+        ['ความจุใช้ได้เมื่อเต็มบ่อ', `${mark(r.cap >= r.need)}${m3(r.cap)}`], ['ถ้าคิดตามความต้องการจริง (ไม่ใช่ปั๊ม)', m3(r.needD)], ['พื้นที่ที่หัวทำงานครอบคลุม', `${fm(v.n * v.area, 1)} m²`]], val: r.use };
+  }
+});
 
 // ===== ลวดผูกเหล็ก =====
 // น้ำหนัก = จุดผูก × ความยาวต่อจุด × น้ำหนักลวดต่อเมตร × (1 + เผื่อ%) ; พื้นผูกเว้นเส้น (ครึ่งหนึ่ง) ส่วนอื่นผูกครบ
@@ -895,7 +948,7 @@ const KEY = 'struct-calc-v1';
 
 // ภาพประกอบตามสูตร
 const PIC = { bmain: 'bar', cmain: 'bar', bstir: 'sec', bd: 'sec', bsum: 'sec', ctie: 'sec', csum: 'sec', fsum: 'mesh', ssum: 'mesh', fexc: 'exc',
-  bcount: 'cnt', ccount: 'cnt', ugb: 'ug', ugw: 'ug', ugc: 'ug', ugt: 'ug', ugo: 'ugo', ugs: 'ug', ugx: 'exc', fwb: 'fb', fwc: 'fc', fwf: 'ff', fws: 'fs' };
+  bcount: 'cnt', ccount: 'cnt', ugb: 'ug', ugw: 'ug', ugc: 'ug', ugt: 'ug', ugo: 'ugo', ugs: 'ug', ugx: 'exc', ugwt: 'water', ugfp: 'fp', fwb: 'fb', fwc: 'fc', fwf: 'ff', fws: 'fs' };
 
 let S = { tab: 'beam', pre: {}, vals: {}, expr: '', done: false, sci: false, rad: false, second: false, mem: 0, spd: 1, spin: !(self.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), hist: [] };
 function load(d) {
@@ -1131,6 +1184,26 @@ function drawPic(p, v) {
   if (!k) return;
   let s = '';
   const T = (x, y, t, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}">${esc(t)}</text>`;
+  if (k === 'fp') {
+    const r = fireOf(v), h = 62 * r.t.pc / 100, n = Math.min(Math.max(Math.round(v.n), 0), 40), per = Math.ceil(n / 2) || 1, ok = r.ok ? '#15803d' : '#c02a1e';
+    const pipe = d => `<path d="${d}" style="fill:none;stroke:#d0342c;stroke-width:3;stroke-linejoin:round"/>`;
+    const head = (hx, hy) => `<path d="M${hx} ${hy}v-7M${hx - 4} ${hy - 8}h8" style="stroke:#8b5a2b;stroke-width:1.6"/><path d="M${hx} ${hy - 9}q-8 -6 -11 10M${hx} ${hy - 9}q8 -6 11 10M${hx} ${hy - 9}v-7" style="fill:none;stroke:#1e9bd7;stroke-width:1;stroke-dasharray:2 2"/>`;
+    el.innerHTML = `<rect class="conc" x="14" y="150" width="130" height="74"/><rect x="18" y="${220 - h}" width="122" height="${h}" style="fill:#1e9bd7;fill-opacity:.6"/>`
+      + pipe('M120 214V136H170') + `<circle cx="184" cy="136" r="14" style="fill:#fff;stroke:#d0342c;stroke-width:3"/><path d="M178 128l14 8l-14 8z" style="fill:#d0342c"/>` + pipe('M198 136H222V40H40M222 90H40')
+      + Array.from({ length: n }, (_, i) => head(52 + (i % per) * (158 / Math.max(per - 1, 1)), i < per ? 40 : 90)).join('')
+      + T(79, 240, `น้ำใช้ได้ ${fm(r.use, 1)} m³`) + T(184, 166, `ปั๊ม ${fm(v.pump)} gpm`) + T(160, 12, `หัว K${fm(v.k, 1)} ที่ทำงาน ${fm(v.n)} หัว = ${fm(r.spr, 0)} gpm`)
+      + `<text x="300" y="214" text-anchor="end" style="fill:${ok};font-weight:700;font-size:15px">${r.ok ? '✓ พอ' : '✗ ไม่พอ'}</text>` + T(300, 232, `ต้องมี ${fm(r.need, 1)} m³`, 'end');
+    el.setAttribute('viewBox', '0 0 320 248');
+    return;
+  }
+  if (k === 'water') {
+    const t = tankOf(v), pc = t.pc, h = 120 * pc / 100;
+    el.innerHTML = `<rect x="44" y="${160 - h}" width="232" height="${h}" style="fill:#1e9bd7;fill-opacity:.55"/><path d="M44 ${160 - h}q14 -5 29 0t29 0t29 0t29 0t29 0t29 0t29 0t29 0" style="fill:none;stroke:#0b6fa4;stroke-width:2"/>`
+      + `<rect class="conc" x="30" y="26" width="260" height="14"/><rect class="conc" x="30" y="40" width="14" height="120"/><rect class="conc" x="276" y="40" width="14" height="120"/><rect class="conc" x="30" y="160" width="260" height="20"/>`
+      + T(160, 18, 'พื้นบน') + T(160, Math.min(156, 175 - h), `น้ำ ${fm(pc)}% = ${fm(t.h)} mm (${fm(t.V, 2)} m³)`) + T(160, 197, `สูงใส ${fm(t.hc)} mm`);
+    el.setAttribute('viewBox', '0 0 320 204');
+    return;
+  }
   if (k === 'exc') {
     const sl = Math.min(v.m * 60, 45), rect = (x, y, w, h, c) => `<rect class="conc" x="${x}" y="${y}" width="${w}" height="${h}"${c ? ` style="fill:${c}"` : ''}/>`;
     el.innerHTML = `<path class="dim" style="fill:#c8a26b33;stroke:#8b5a2b;stroke-width:2" d="M10 30H${70 - sl}L70 170H250L${250 + sl} 30H310"/>`
@@ -1348,7 +1421,7 @@ $('cv').onclick = () => { const t = $('cv').textContent.replace(/,/g, ''); navig
 $('hb').onclick = () => { $('hist').hidden = false; $('hx').focus(); };
 $('hx').onclick = () => { $('hist').hidden = true; };
 // เวอร์ชันแอป: แก้เลขและวันที่ตรงนี้เมื่อออกรุ่นใหม่
-const APP_VERSION = '1.0.1', APP_DATE = '24 ธ.ค. 2026';
+const APP_VERSION = '1.1.0', APP_DATE = '24 ธ.ค. 2026';
 $('abv').textContent = APP_VERSION; $('abd').textContent = APP_DATE;
 $('abt').onclick = () => { $('about').hidden = false; $('abx').focus(); };
 $('abx').onclick = () => { $('about').hidden = true; $('abt').focus(); };
@@ -1601,6 +1674,11 @@ function scene(p, v) {
         for (let i = 0; i < Math.min(Y.n, 50); i++) { const x = C + i * (Lx - 2 * C) / Math.max(Y.n - 1, 1); ln([[x, C, z + d], [x, Ly - C, z + d]], 'bar', 1.5); }
       }
     }
+  } else if (id === 'ugwt' || id === 'ugfp') {
+    const q = P.find(x => x.id === 'ugwt'), t = tankOf(id === 'ugwt' ? v : numVals(q, valsOf(q)).v);
+    box(B, [0, 0, -t.b.t], [t.w.L, t.w.W, t.b.t], 'conc');
+    box(B, [0, 0, 0], [t.w.L, t.w.W, t.w.H], 'conc');
+    B.water = t;
   } else if (id === 'ugx') {
     const of = q => { const x = P.find(y => y.id === q); return numVals(x, valsOf(x)).v; }, b = of('ugb'), w = of('ugw');
     const D = v.gl + w.H + b.t + b.tl + b.ts, e0 = b.e, zb = -b.t - b.tl - b.ts, top = D + zb;
@@ -1982,6 +2060,136 @@ function paintGL(sc, p, c0, k, span, W, H, dpr) {
   g.drawArrays(g.TRIANGLES, 0, gl.n);
   return true;
 }
+// น้ำในบ่อ: พื้น ผนังด้านไกล เสา ผิวน้ำมีคลื่น (แรเงาตามมุมคลื่น) ; ผนังด้านใกล้ตัดออกให้มองเห็นข้างใน
+let waterCv = null, waterRaf = 0;
+const waterSeed = Math.random() * 1e9 | 0; // สุ่มใหม่ทุกครั้งที่เปิดแอป
+// noise สุ่มแบบต่อเนื่อง 0..1 (2 มิติ) ใช้ให้คลื่นไม่ซ้ำรูปเดิม
+function noise2(a, b) {
+  const i = Math.floor(a), j = Math.floor(b), f = a - i, g = b - j, u = f * f * (3 - 2 * f), w = g * g * (3 - 2 * g);
+  const r = (p, q) => { let n = Math.imul(p, 374761393) + Math.imul(q, 668265263) + waterSeed | 0; n = Math.imul(n ^ n >>> 13, 1274126177); return ((n ^ n >>> 16) >>> 0) / 4294967296; };
+  return (r(i, j) * (1 - u) + r(i + 1, j) * u) * (1 - w) + (r(i, j + 1) * (1 - u) + r(i + 1, j + 1) * u) * w;
+}
+function drawWater(x, pr, t, o) {
+  const { x0, x1, y0, y1, hc, h, cols } = t, still = !!(self.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const tm = still ? 0 : performance.now() / 1000;
+  const poly = (g, pts, fill) => { g.beginPath(); pts.map(pr).forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fillStyle = fill; g.fill(); };
+  const line = (pts, col, w) => { x.beginPath(); pts.map(pr).forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.strokeStyle = col; x.lineWidth = w; x.stroke(); };
+  const front = (nx, ny) => (nx * o.sy + ny * o.cy) * o.cp > 0;
+  // คลื่น: ผลรวมคลื่นไซน์ 4 ชุด คืน [ความสูง, ความชัน x, ความชัน y]
+  const WV = [[1, .25, 2300, 34, .55], [-.4, 1, 1300, 18, .9], [.7, -.7, 760, 9, 1.4], [-1, -.2, 430, 4, 2.1]];
+  // คลื่นวิ่งเข้าหาผนังทั้ง 4 ด้านแล้วซัดสูงขึ้นที่ขอบ ; surge = จังหวะซัดตามแนวผนัง
+  const surge = along => Math.min(Math.max(noise2(along / 800 - tm * .9, tm * .8) * 2.6 - 1.1, 0), 1);
+  const shore = (px, py, r) => {
+    if (!(h > 0)) return r;
+    for (const [d, dx, dy, along] of [[px - x0, 1, 0, py], [x1 - px, -1, 0, py + 1900], [py - y0, 0, 1, px + 700], [y1 - py, 0, -1, px + 2600]]) {
+      if (d > 1600) continue;
+      const k = 2 * Math.PI / 620, ph = k * d + tm * 5.2 + 7 * noise2(along / 900, tm * .35), e = Math.exp(-d / 520), amp = 12 + 62 * surge(along);
+      r[0] += amp * e * Math.sin(ph); const slope = amp * e * (k * Math.cos(ph) - Math.sin(ph) / 520); r[1] += slope * dx; r[2] += slope * dy;
+    }
+    return r;
+  };
+  const wave = (px, py) => shore(px, py, WV.reduce((r, [dx, dy, len, amp, spd]) => {
+    const n = Math.hypot(dx, dy), k = 2 * Math.PI / len, ph = k * (px * dx + py * dy) / n + tm * spd * 2 * Math.PI * .5 + 5 * noise2(px / (len * 1.7) + tm * .18, py / (len * 1.7) + len), a = h > 0 ? amp * (.25 + 1.6 * noise2(px / 2600 + len, py / 2600 - tm * .25)) : 0;
+    r[0] += a * Math.sin(ph); r[1] += a * k * Math.cos(ph) * dx / n; r[2] += a * k * Math.cos(ph) * dy / n; return r;
+  }, [0, 0, 0]));
+  // พื้นบ่อ + ลายแสงใต้น้ำ
+  poly(x, [[x0, y0, 0], [x1, y0, 0], [x1, y1, 0], [x0, y1, 0]], '#9fa6ae');
+  if (h > 0) for (let i = 0; i < 70; i++) {
+    const px = x0 + (x1 - x0) * ((i * .618) % 1), py = y0 + (y1 - y0) * ((i * .414) % 1), r = 260 + 90 * Math.sin(tm * 1.7 + i);
+    line(Array.from({ length: 9 }, (_, j) => { const a = j * Math.PI / 4, q = r * (1 + .35 * Math.sin(a * 3 + tm * 2 + i)); return [Math.min(Math.max(px + q * Math.cos(a), x0), x1), Math.min(Math.max(py + q * Math.sin(a) * .7, y0), y1), 2]; }), 'rgba(255,255,255,.35)', 1.2);
+  }
+  // ผนังด้านไกล
+  const sides = [[[x0, y0], [x1, y0], 0, -1], [[x1, y0], [x1, y1], 1, 0], [[x1, y1], [x0, y1], 0, 1], [[x0, y1], [x0, y0], -1, 0]];
+  for (const [p, q, nx, ny] of sides) if (!front(nx, ny)) {
+    poly(x, [[...p, 0], [...q, 0], [...q, hc], [...p, hc]], ny ? '#c3c8cf' : '#aeb4bc');
+    if (h > 0) line([[...p, h], [...q, h]], '#5f6b76', 2); // คราบระดับน้ำ
+  }
+  // เสา: ส่วนใต้น้ำก่อน ส่วนเหนือน้ำวาดทีหลังผิวน้ำ
+  const colBox = (c, z0, z1) => {
+    const [a, b, dx, dy] = c;
+    for (const [p, q, nx, ny] of [[[a, b], [a + dx, b], 0, -1], [[a + dx, b], [a + dx, b + dy], 1, 0], [[a + dx, b + dy], [a, b + dy], 0, 1], [[a, b + dy], [a, b], -1, 0]])
+      if (front(nx, ny)) poly(x, [[...p, z0], [...q, z0], [...q, z1], [...p, z1]], ny ? '#d3d7dc' : '#a4aab3');
+    poly(x, [[a, b, z1], [a + dx, b, z1], [a + dx, b + dy, z1], [a, b + dy, z1]], '#dfe2e6');
+  };
+  const order = [...cols].sort((m, n) => pr([m[0], m[1], 0])[2] - pr([n[0], n[1], 0])[2]);
+  for (const c of order) colBox(c, 0, h);
+  if (h > 0) {
+    // น้ำด้านตัด (โปร่ง เข้มขึ้นตามความลึก)
+    for (const [p, q, nx, ny] of sides) if (front(nx, ny)) {
+      const n = 60, top = Array.from({ length: n + 1 }, (_, i) => { const px = p[0] + (q[0] - p[0]) * i / n, py = p[1] + (q[1] - p[1]) * i / n; return [px, py, h + wave(px, py)[0]]; });
+      const hi = pr([p[0], p[1], h]), lo = pr([p[0], p[1], 0]), g = x.createLinearGradient(0, hi[1], 0, lo[1]);
+      g.addColorStop(0, 'rgba(64,190,220,.42)'); g.addColorStop(1, 'rgba(6,62,104,.66)');
+      poly(x, [[...p, 0], [...q, 0], ...top.reverse()], g);
+    }
+    // ผิวน้ำ: วาดทึบบนผืนแยกแล้วค่อยซ้อนแบบโปร่ง จะได้ไม่เห็นรอยต่อ
+    waterCv = waterCv || document.createElement('canvas');
+    waterCv.width = o.W * o.dpr; waterCv.height = o.H * o.dpr;
+    const g = waterCv.getContext('2d'); g.setTransform(o.dpr, 0, 0, o.dpr, 0, 0);
+    const nx = 72, ny = 24, pt = Array.from({ length: nx + 1 }, (_, i) => Array.from({ length: ny + 1 }, (_, j) => { const px = x0 + (x1 - x0) * i / nx, py = y0 + (y1 - y0) * j / ny; return [px, py, h + wave(px, py)[0]]; }));
+    // ทิศมองและแสงในพิกัดโลก
+    const V = [o.sy * o.cp, o.cy * o.cp, o.sp], Ld = [-.35, .45, .82], Hv = V.map((c, i) => c + Ld[i]), hn = Math.hypot(...Hv);
+    const cells = [];
+    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) cells.push([i, j, pr(pt[i][j])[2]]);
+    cells.sort((a, b) => a[2] - b[2]);
+    for (const [i, j] of cells) {
+      const q = [pt[i][j], pt[i + 1][j], pt[i + 1][j + 1], pt[i][j + 1]], [, gx, gy] = wave((q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2);
+      const nl = Math.hypot(gx, gy, 1), N = [-gx / nl, -gy / nl, 1 / nl], nv = Math.max(N[0] * V[0] + N[1] * V[1] + N[2] * V[2], 0);
+      const fr = Math.min(Math.max((1 - nv) * 1.3 + (N[1] - N[0]) * 2.2, 0), 1), sp = Math.pow(Math.max((N[0] * Hv[0] + N[1] * Hv[1] + N[2] * Hv[2]) / hn, 0), 180);
+      const mix = (a, b) => Math.round(Math.min(a + (b - a) * fr + 235 * sp, 255)), col = `rgb(${mix(14, 186)},${mix(116, 228)},${mix(158, 250)})`;
+      poly(g, q, col); g.strokeStyle = col; g.lineWidth = .8; g.stroke();
+    }
+    x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = .7; x.drawImage(waterCv, 0, 0); x.restore();
+  }
+  if (h > 0) for (const [p, q, nx, ny] of sides) {
+    const len = Math.hypot(q[0] - p[0], q[1] - p[1]), n = Math.min(Math.ceil(len / 170), 110), off = ny ? (ny < 0 ? 700 : 2600) : (nx < 0 ? 0 : 1900);
+    for (let i = 0; i < n; i++) {
+      const at = f => { const px = p[0] + (q[0] - p[0]) * f, py = p[1] + (q[1] - p[1]) * f; return [px, py, h + wave(px, py)[0]]; };
+      const along = (ny ? p[0] + (q[0] - p[0]) * i / n : p[1] + (q[1] - p[1]) * i / n) + off, sg = surge(along);
+      line([at(i / n), at((i + .5) / n), at((i + 1) / n)], `rgba(255,255,255,${(.2 + .7 * sg).toFixed(2)})`, 1 + 2.6 * sg);
+      if (sg > .55 && !front(nx, ny)) for (let j = 0; j < 3; j++) {
+        const a = at((i + .2 + j * .3) / n), life = (tm * 1.8 + i * .37 + j * .29) % 1, up = 260 * sg * 4 * life * (1 - life), d = pr([a[0] - nx * 120 * life, a[1] - ny * 120 * life, Math.min(a[2] + up, hc)]);
+        x.beginPath(); x.arc(d[0], d[1], 1.6 * (1 - life) + .5, 0, 7); x.fillStyle = 'rgba(255,255,255,.85)'; x.fill();
+      }
+    }
+  }
+  for (const c of order) if (hc > h) colBox(c, h, hc);
+  // ไม้วัดระดับบนผนังด้านไกล + ป้ายค่าที่อ่านได้
+  const far = sides.filter(([, , nx, ny]) => !front(nx, ny)), [gp, gq] = far[0] || sides[0], gx = gp[0] + (gq[0] - gp[0]) * .12, gy = gp[1] + (gq[1] - gp[1]) * .12;
+  const label = (z, text, bold) => { const a = pr([gx, gy, z]); x.font = `${bold ? '700 13px' : '10px'} sans-serif`; x.lineWidth = 3; x.strokeStyle = 'rgba(255,255,255,.9)'; x.strokeText(text, a[0] + 7, a[1] + 4); x.fillStyle = bold ? '#c02a1e' : '#3b4470'; x.fillText(text, a[0] + 7, a[1] + 4); };
+  line([[gx, gy, 0], [gx, gy, hc]], '#c02a1e', 2.5);
+  for (let z = 0; z <= hc; z += 250) { const a = pr([gx, gy, z]); x.beginPath(); x.moveTo(a[0] - (z % 500 ? 3 : 6), a[1]); x.lineTo(a[0], a[1]); x.strokeStyle = '#c02a1e'; x.lineWidth = 1.5; x.stroke(); if (!(z % 500) && Math.abs(z - h) > 180 && Math.abs(pr([gx, gy, 500])[1] - pr([gx, gy, 0])[1]) > 13) label(z, fm(z)); }
+  label(h, `▶ ${fm(h)} mm · ${fm(t.V, 2)} m³`, true);
+  // เส้นขอบผนังนอก พื้นบน และพื้นล่าง
+  const { w, b } = t, ring = (a, z, L, W) => [[a, a, z], [L, a, z], [L, W, z], [a, W, z], [a, a, z]], ink = 'rgba(74,82,117,.75)';
+  for (const z of [-b.t, 0, hc, w.H]) line(ring(0, z, w.L, w.W), ink, 1);
+  line(ring(x0, hc, x1, y1), ink, 1);
+  for (const [a, c] of [[0, 0], [w.L, 0], [w.L, w.W], [0, w.W]]) line([[a, c, -b.t], [a, c, w.H]], ink, 1);
+  if ($('spr').checked) {
+    const q = P.find(a => a.id === 'ugfp'), fv = numVals(q, valsOf(q)).v, r = fireOf(fv);
+    // ระบบอยู่นอกบ่อ (ข้างผนังด้านไกล) : พื้นอาคารระดับเดียวกับหลังพื้นบน ; บ่อมีเฉพาะท่อดูด
+    const n = Math.min(Math.max(Math.round(fv.n), 0), 40), per = Math.ceil(n / 2), zT = w.H, zP = w.H + 1900;
+    const xp = w.L * .06, yA = -w.W * .55, yB = -w.W * 1.15, yPump = -w.W * .25, xs = w.L * .36;
+    line([[xs, w.W * .3, -b.t], [xs, w.W * .3, zT + 350], [xs, yPump, zT + 350], [xp, yPump, zT + 350], [xp, yPump, zP]], '#d0342c', 3);
+    const pump = pr([xs, yPump, zT + 350]);
+    x.beginPath(); x.arc(pump[0], pump[1], 7, 0, 7); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = '#d0342c'; x.lineWidth = 3; x.stroke();
+    line([[xp, yPump, zP], [xp, yB, zP]], '#d0342c', 3);
+    [yB, yA].forEach((y, row) => {
+      line([[xp, y, zP], [w.L * .95, y, zP]], '#d0342c', 2);
+      const cnt = row ? n - per : per;
+      for (let i = 0; i < cnt; i++) {
+        const hx = w.L * (.14 + .8 * i / Math.max(per - 1, 1)), seed = i * 7.31 + row * 3.7;
+        line([[hx, y, zP], [hx, y, zP - 170]], '#8b5a2b', 2);
+        for (let j = 0; j < 18; j++) {
+          const life = (tm * 1.1 + j / 18 + seed) % 1, a = j * 2.399 + seed, rad = (260 + 640 * ((j * .618) % 1)) * life, d = pr([hx + rad * Math.cos(a), y + rad * Math.sin(a), zP - 170 - (zP - 170 - zT) * life * life]);
+          x.beginPath(); x.arc(d[0], d[1], 1.3, 0, 7); x.fillStyle = `rgba(30,140,215,${(.9 - .6 * life).toFixed(2)})`; x.fill();
+        }
+      }
+    });
+    const tag = pr([w.L * .3, yB, zP + 450]), text = `ปั๊ม ${fm(fv.pump)} gpm · ${fm(n)} หัว · น้ำ${r.ok ? '✓ พอ' : '✗ ไม่พอ'}`;
+    x.font = '700 12px sans-serif'; x.lineWidth = 3; x.strokeStyle = 'rgba(255,255,255,.9)'; x.strokeText(text, tag[0], tag[1]); x.fillStyle = r.ok ? '#15803d' : '#c02a1e'; x.fillText(text, tag[0], tag[1]);
+  }
+  if (!still && !waterRaf) waterRaf = requestAnimationFrame(() => { waterRaf = 0; if (!$('sum').hidden && V3.sc && V3.sc.B.water) draw3d(); });
+}
 function draw3d() {
   const cv = $('v3'), sc = V3.sc; if (!cv || !sc) return;
   const dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
@@ -1992,6 +2200,7 @@ function draw3d() {
   const all = [];
   for (const b of [...sc.B, ...sc.F]) all.push(b.o, [b.o[0] + b.s[0], b.o[1] + b.s[1], b.o[2] + b.s[2]]);
   for (const l of sc.Lns) all.push(...l.pts);
+  if (sc.B.water && $('spr').checked) { const w = sc.B.water.w; all.push([0, -w.W * 1.3, w.H + 2000], [w.L, -w.W * 1.3, 0]); }
   const mn = [0, 1, 2].map(i => Math.min(...all.map(p => p[i]))), mx = [0, 1, 2].map(i => Math.max(...all.map(p => p[i])));
   const c0 = [0, 1, 2].map(i => (mn[i] + mx[i]) / 2), span = Math.max(...[0, 1, 2].map(i => mx[i] - mn[i])) || 1;
   const cy = Math.cos(V3.yaw), sy = Math.sin(V3.yaw), cp = Math.cos(V3.pitch), sp = Math.sin(V3.pitch);
@@ -2003,6 +2212,8 @@ function draw3d() {
     const x1 = X * cy - Y * sy, y1 = X * sy + Y * cy;
     return [W / 2 + x1 * k + V3.pan[0], H / 2 - (Z * cp - y1 * sp) * k + V3.pan[1], y1 * cp + Z * sp];
   };
+  $('sprw').hidden = !sc.B.water;
+  if (sc.B.water) { drawWater(x, pr, sc.B.water, { cy, sy, cp, sp, W, H, dpr }); return; }
   const faces = b => {
     const [x0, y0, z0] = b.o, [dx, dy, dz] = b.s, P = (i, j, l) => [x0 + i * dx, y0 + j * dy, z0 + l * dz];
     const q = [[P(0, 0, 0), P(1, 0, 0), P(1, 1, 0), P(0, 1, 0)], [P(0, 0, 1), P(1, 0, 1), P(1, 1, 1), P(0, 1, 1)], [P(0, 0, 0), P(1, 0, 0), P(1, 0, 1), P(0, 0, 1)],
@@ -2139,6 +2350,8 @@ function draw3d() {
   $('zin').onclick = () => zoomTo(V3.zoom * 1.4);
   $('zout').onclick = () => zoomTo(V3.zoom / 1.4);
   $('spin').onchange = () => { S.spin = $('spin').checked; save(); spinGo(); };
+  try { $('spr').checked = localStorage.getItem('math-3d-spr') !== '0'; } catch (e) {}
+  $('spr').onchange = () => { try { localStorage.setItem('math-3d-spr', $('spr').checked ? '1' : '0'); } catch (e) {} draw3d(); };
   $('spd').onchange = () => { S.spd = parseFloat($('spd').value) || 1; save(); };
   $('zres').onclick = () => { Object.assign(V3, { yaw: -0.65, pitch: 0.45, zoom: 1, pan: [0, 0] }); draw3d(); };
   if (typeof ResizeObserver !== 'undefined') { const v3ro = new ResizeObserver(() => draw3d()); v3ro.observe(cv); }
