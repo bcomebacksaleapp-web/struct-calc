@@ -121,12 +121,12 @@ body:not(.full) .disp{min-height:clamp(140px,22vh,220px)}
 .grid button:active{filter:brightness(.88)}
 /* history */
 #about[hidden]{display:none}
-#about{position:fixed;inset:0;background:rgba(5,8,20,.45);display:flex;justify-content:flex-end;z-index:5}
+#about{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(5,8,20,.45);display:flex;justify-content:flex-end;z-index:5}
 #about .ab{padding:4px 16px calc(20px + env(safe-area-inset-bottom,0px));overflow:auto;line-height:1.7}
 #about dt{font-weight:700;margin-top:10px}
 #about dd{margin:0}
 #abt{justify-content:center;min-width:44px;font-size:20px}
-#hist{position:fixed;inset:0;background:rgba(5,8,20,.45);display:flex;justify-content:flex-end;z-index:5}
+#hist{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(5,8,20,.45);display:flex;justify-content:flex-end;z-index:5}
 #hist[hidden]{display:none}
 .sheet{background:var(--bg);width:min(440px,100%);height:100%;display:flex;flex-direction:column}
 .sh{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
@@ -139,7 +139,7 @@ body:not(.full) .disp{min-height:clamp(140px,22vh,220px)}
 .hx{font:400 14px/1.45 "Space Grotesk","IBM Plex Sans Thai",sans-serif;overflow-wrap:anywhere}
 .hi b{font:600 22px "Space Grotesk",sans-serif;color:var(--coi)}
 .empty{color:var(--mute);padding:20px 0}
-#sum{position:fixed;inset:0;background:rgba(5,8,20,.45);z-index:5;display:flex;justify-content:center}
+#sum{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(5,8,20,.45);z-index:5;display:flex;justify-content:center}
 #sum[hidden]{display:none}
 .ssheet{background:var(--bg);width:min(980px,100%);height:100%;display:flex;flex-direction:column}
 .sbody{overflow-y:auto;padding:16px;flex:1}
@@ -223,6 +223,24 @@ body.modern{--surface:light-dark(#fff,#11162a);--soft:light-dark(#e8edff,#1b2650
 @media(max-width:480px){.modern h1::before,.modern h1 small{display:none}.modern h1{grid-template-columns:minmax(0,1fr);font-size:18px}}
 </style>
 <script>
+/* iOS รุ่นเก่า: เติมฟังก์ชันที่ยังไม่มี และถ้าสคริปต์พัง ให้ขึ้นข้อความบอกแทนที่จะเงียบ */
+(function () {
+  if (!Object.fromEntries) Object.fromEntries = function (it) { var o = {}; Array.from(it).forEach(function (p) { o[p[0]] = p[1]; }); return o; };
+  if (!String.prototype.matchAll) String.prototype.matchAll = function (re) {
+    var r = new RegExp(re.source, re.flags.indexOf('g') < 0 ? re.flags + 'g' : re.flags), s = String(this), out = [], m;
+    while ((m = r.exec(s))) { out.push(m); if (m[0] === '') r.lastIndex++; }
+    return out[Symbol.iterator]();
+  };
+  var shown = false;
+  window.addEventListener('error', function (e) {
+    if (shown || !document.body) return; shown = true;
+    var d = document.createElement('div');
+    d.setAttribute('role', 'alert');
+    d.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99;padding:12px 14px;border-radius:12px;background:#b3261e;color:#fff;font:14px/1.5 system-ui,sans-serif';
+    d.textContent = 'แอปโหลดไม่ครบ ช่วยถ่ายรูปข้อความนี้ส่งมา: ' + (e.message || 'error') + (e.lineno ? ' (บรรทัด ' + e.lineno + ')' : '') + ' · ' + navigator.userAgent.replace(/^.*?\(([^)]*)\).*?(Version\/[\d.]+)?.*$/, '$1 $2');
+    document.body.appendChild(d);
+  });
+})();
 /* Safari เก่ากว่า 17.5 (iPad รุ่นเก่า) ไม่รู้จัก light-dark() ทำให้สีทั้งหน้าใช้ไม่ได้ จึงแปลงเป็นสีเดียวตามธีมของเครื่อง */
 (function () {
   try {
@@ -568,7 +586,7 @@ P.push({
     const V = v.B * v.L * v.t * v.nf / 1e9, Vl = (v.B + 2 * v.ol) * (v.L + 2 * v.ol) * v.tl * v.nf / 1e9;
     return { big: ['เหล็กรวม', fm(T.kg, 1), 'kg'],
       steps: [`แนว B: ${X.n} เส้น ยาว ${fm(v.B)} − 2×${v.C} + 2×${fm(X.e)} = ${fm(X.L)} mm`, `แนว L: ${Y.n} เส้น ยาว ${fm(Y.L)} mm`],
-      rows: [[v.bar + (v.ws ? ` (เผื่อ ${v.ws}%)` : ''), `${fm(T.list[0]?.m || 0, 2)} m`], ['คอนกรีตฐาน (เผื่อ ' + v.w + '%)', `${fm(V * (1 + v.w / 100), 3)} m³`], ['คอนกรีตหยาบ', `${fm(Vl, 3)} m³`],
+      rows: [[v.bar + (v.ws ? ` (เผื่อ ${v.ws}%)` : ''), `${fm((T.list[0] && T.list[0].m) || 0, 2)} m`], ['คอนกรีตฐาน (เผื่อ ' + v.w + '%)', `${fm(V * (1 + v.w / 100), 3)} m³`], ['คอนกรีตหยาบ', `${fm(Vl, 3)} m³`],
         ['ไม้แบบข้าง', `${fm(2 * (v.B + v.L) * v.t * v.nf / 1e6, 2)} m²`]], val: T.kg };
   }
 });
@@ -1459,11 +1477,11 @@ $('keys').addEventListener('click', e => { const b = e.target.closest('button');
 $('sci').addEventListener('click', e => { const b = e.target.closest('button'); if (b) press(b.dataset.k); });
 $('mb').onclick = () => { S.sci = false; drawCalc(); };
 $('mf').onclick = () => { S.sci = true; drawSci(); drawCalc(); };
-$('cv').onclick = () => { const t = $('cv').textContent.replace(/,/g, ''); navigator.clipboard?.writeText(t).then(() => flash('คัดลอก ' + t), () => {}); };
+$('cv').onclick = () => { const t = $('cv').textContent.replace(/,/g, ''); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => flash('คัดลอก ' + t), () => {}); };
 $('hb').onclick = () => { $('hist').hidden = false; $('hx').focus(); };
 $('hx').onclick = () => { $('hist').hidden = true; };
 // เวอร์ชันแอป: แก้เลขและวันที่ตรงนี้เมื่อออกรุ่นใหม่
-const APP_VERSION = '1.1.3', APP_DATE = '24 ธ.ค. 2026';
+const APP_VERSION = '1.1.4', APP_DATE = '24 ธ.ค. 2026';
 $('abv').textContent = APP_VERSION; $('abd').textContent = APP_DATE;
 $('abt').onclick = () => { $('about').hidden = false; $('abx').focus(); };
 $('abx').onclick = () => { $('about').hidden = true; $('abt').focus(); };
@@ -2354,6 +2372,15 @@ function draw3d() {
   });
   const end = e => { pts.delete(e.pointerId); pinch = null; drag = null; if (!pts.size) V3.hold = false; };
   cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  // iOS 12 ไม่มี pointer event: แปลงนิ้วแตะเป็นเหตุการณ์แบบเดียวกัน เพื่อหมุนและซูมรูป 3D ได้
+  if (!window.PointerEvent) {
+    const fire = (type, ev) => { for (const t of ev.changedTouches) cv.dispatchEvent(Object.assign(new Event(type), { pointerId: t.identifier, clientX: t.clientX, clientY: t.clientY, button: 0, shiftKey: false })); };
+    cv.setPointerCapture = () => {};
+    cv.addEventListener('touchstart', ev => { ev.preventDefault(); fire('pointerdown', ev); }, { passive: false });
+    cv.addEventListener('touchmove', ev => { ev.preventDefault(); fire('pointermove', ev); }, { passive: false });
+    cv.addEventListener('touchend', ev => fire('pointerup', ev));
+    cv.addEventListener('touchcancel', ev => fire('pointercancel', ev));
+  }
   cv.addEventListener('wheel', e => { e.preventDefault(); zoomTo(V3.zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15), rel(e.clientX, e.clientY)); }, { passive: false });
   cv.addEventListener('contextmenu', e => e.preventDefault());
   v3label();
@@ -2517,7 +2544,7 @@ function openSum() {
 }
 $('sumb').onclick = openSum;
 $('sx').onclick = () => $('sum').toggleAttribute('hidden', true);
-$('scopy').onclick = () => { navigator.clipboard?.writeText(sumText).then(() => flash('คัดลอกสรุปแล้ว'), () => flash('คัดลอกไม่ได้ในหน้านี้')); };
+$('scopy').onclick = () => { (navigator.clipboard ? navigator.clipboard.writeText(sumText) : Promise.reject()).then(() => flash('คัดลอกสรุปแล้ว'), () => flash('คัดลอกไม่ได้ในหน้านี้')); };
 $('ssave').onclick = () => { if (!last) return; const { p, r } = last; addHist({ k: 'f', title: p.t, lines: [...r.steps, ...r.rows.slice(0, 4).map(x => x.join(': '))], value: r.val, unit: r.big[2] }); flash('บันทึกลงประวัติแล้ว'); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sum').hasAttribute('hidden')) $('sum').toggleAttribute('hidden', true); });
 
@@ -2527,8 +2554,10 @@ function start(d) {
   load(d);
   drawSci(); drawTabs(); drawCalc(); drawHist();
 }
-window.claude?.hot?.snapshot(() => S);
-window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+// เขียนแบบไม่ใช้ ?. และ ?? เพื่อให้ iPad/iPhone ที่ใช้ iOS 12–13 เปิดได้ (ไวยากรณ์ใหม่ทำให้ทั้งหน้ากดไม่ได้)
+const HOT = window.claude && window.claude.hot;
+if (HOT && HOT.snapshot) HOT.snapshot(() => S);
+if (HOT && HOT.ready) HOT.ready(start); else start((HOT && HOT.data) || {});
 }
 
 </script>
