@@ -302,7 +302,7 @@ body.modern{--surface:light-dark(#fff,#11162a);--soft:light-dark(#e8edff,#1b2650
         <li>เป็นเครื่องมือช่วยถอดปริมาณ ไม่ใช่การออกแบบ ใช้ขนาดและระยะตามแบบเป็นหลัก</li>
       </ul>
     </details>
-    <p class="foot">ค่าเริ่มต้นในแต่ละช่องเป็นตัวอย่าง แก้ได้ทุกช่อง ค่าที่กรอกจำไว้ในเครื่องนี้ · <span id="ver">v1.1.5</span></p>
+    <p class="foot">ค่าเริ่มต้นในแต่ละช่องเป็นตัวอย่าง แก้ได้ทุกช่อง ค่าที่กรอกจำไว้ในเครื่องนี้ · <span id="ver">v1.1.6</span></p>
   </section>
   <section id="calc" aria-label="เครื่องคิดเลข">
     <div class="disp"><div id="cind"></div><div id="cx"></div><button id="cv" title="แตะเพื่อคัดลอก">0</button></div>
@@ -971,8 +971,11 @@ if (typeof module !== 'undefined') module.exports = { BARS, barD, kgm, fm, tie, 
 
 </script>
 <script>
-{
+// ใช้ฟังก์ชันครอบแทนวงเล็บปีกกา: Safari รุ่นเก่ามองไม่เห็น $ จากฟังก์ชันที่ประกาศในบล็อก ทำให้ทั้งแอปหยุด
+(function () {
 const $ = id => document.getElementById(id);
+// สูตรบางตัว (ใต้ดิน) เรียกสองฟังก์ชันนี้ จึงประกาศให้ทั้งหน้าใช้ได้
+window.valsOf = valsOf; window.numVals = numVals;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const KEY = 'struct-calc-v1';
 
@@ -1481,7 +1484,7 @@ $('cv').onclick = () => { const t = $('cv').textContent.replace(/,/g, ''); (navi
 $('hb').onclick = () => { $('hist').hidden = false; $('hx').focus(); };
 $('hx').onclick = () => { $('hist').hidden = true; };
 // เวอร์ชันแอป: แก้เลขและวันที่ตรงนี้เมื่อออกรุ่นใหม่
-const APP_VERSION = '1.1.5', APP_DATE = '24 ธ.ค. 2026';
+const APP_VERSION = '1.1.6', APP_DATE = '24 ธ.ค. 2026';
 $('abv').textContent = APP_VERSION; $('abd').textContent = APP_DATE;
 $('abt').onclick = () => { $('about').hidden = false; $('abx').focus(); };
 $('abx').onclick = () => { $('about').hidden = true; $('abt').focus(); };
@@ -2558,11 +2561,11 @@ function start(d) {
 const HOT = window.claude && window.claude.hot;
 if (HOT && HOT.snapshot) HOT.snapshot(() => S);
 if (HOT && HOT.ready) HOT.ready(start); else start((HOT && HOT.data) || {});
-}
+})();
 
 </script>
 <script>
-{
+(function () {
 const b = document.getElementById('style'), K = 'math-struct-classic';
 const set = classic => {
   document.body.classList.toggle('modern', !classic);
@@ -2577,7 +2580,7 @@ b.addEventListener('click', () => {
   set(classic);
   try { localStorage.setItem(K, classic ? '1' : '0'); } catch (e) {}
 });
-}
+})();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
 </body>
