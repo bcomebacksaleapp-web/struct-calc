@@ -34,7 +34,7 @@ header{background:var(--co);color:#fff;padding:14px max(16px,env(safe-area-inset
 .hrow{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto}
 h1{font:600 clamp(22px,5vw,30px)/1.1 "Space Grotesk","IBM Plex Sans Thai",sans-serif;margin:0;flex:1}
 h1 small{display:block;font:400 14px/1.4 Inter,"IBM Plex Sans Thai",sans-serif;opacity:.85;margin-top:4px}
-#hb{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:12px;min-height:44px;padding:0 14px;display:flex;gap:8px;align-items:center}
+#hb,#abt{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:12px;min-height:44px;padding:0 14px;display:flex;gap:8px;align-items:center}
 #hb b{background:#fff;color:var(--co);border-radius:99px;padding:0 8px;font-size:13px}
 #tabs{display:flex;gap:4px;max-width:1240px;margin:12px auto 0;overflow-x:auto;scrollbar-width:none}
 #tabs button{flex:none;background:none;border:0;color:#fff;opacity:.78;min-height:44px;padding:0 14px;border-radius:12px 12px 0 0;font-weight:500}
@@ -120,6 +120,12 @@ body:not(.full) .disp{min-height:clamp(140px,22vh,220px)}
 .grid .fn{background:light-dark(#dfe5fb,#202a52)}
 .grid button:active{filter:brightness(.88)}
 /* history */
+#about[hidden]{display:none}
+#about{position:fixed;inset:0;background:rgba(5,8,20,.45);display:flex;justify-content:flex-end;z-index:5}
+#about .ab{padding:4px 16px calc(20px + env(safe-area-inset-bottom,0px));overflow:auto;line-height:1.7}
+#about dt{font-weight:700;margin-top:10px}
+#about dd{margin:0}
+#abt{justify-content:center;min-width:44px;font-size:20px}
 #hist{position:fixed;inset:0;background:rgba(5,8,20,.45);display:flex;justify-content:flex-end;z-index:5}
 #hist[hidden]{display:none}
 .sheet{background:var(--bg);width:min(440px,100%);height:100%;display:flex;flex-direction:column}
@@ -199,7 +205,7 @@ body.modern{--surface:light-dark(#fff,#11162a);--soft:light-dark(#e8edff,#1b2650
 .modern h1{font-size:clamp(18px,4vw,22px);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
 .modern h1::before{content:"=";grid-row:span 2;width:40px;height:40px;border-radius:12px;background:var(--co);color:#fff;display:grid;place-items:center;font-size:28px}
 .modern h1 small{opacity:1;color:var(--mute);margin:0}
-.modern #hb,.modern #style{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.modern #hb,.modern #abt,.modern #style{background:var(--surface);border-color:var(--line);color:var(--ink)}
 .modern #hb b{background:var(--co);color:#fff}
 .modern #tabs button{color:var(--mute);opacity:1;border-radius:99px}
 .modern #tabs button[aria-selected=true]{background:var(--co);color:#fff}
@@ -222,6 +228,7 @@ body.modern{--surface:light-dark(#fff,#11162a);--soft:light-dark(#e8edff,#1b2650
   <div class="hrow">
     <h1>เครื่องคิดเลขงานโครงสร้าง<small>สูตรตั้งไว้ คาน · เสา · ฐานราก · พื้น · ไม้แบบ</small></h1>
     <button id="style"></button>
+    <button id="abt" type="button" aria-label="เกี่ยวกับแอป" title="เกี่ยวกับแอป">ⓘ</button>
     <button id="hb" aria-label="ประวัติการคำนวณ">ประวัติ <b id="hc">0</b></button>
   </div>
   <nav id="tabs" aria-label="หมวด">
@@ -282,6 +289,19 @@ body.modern{--surface:light-dark(#fff,#11162a);--soft:light-dark(#e8edff,#1b2650
     </div>
   </section>
 </main>
+<aside id="about" hidden>
+  <div class="sheet" role="dialog" aria-label="เกี่ยวกับแอป">
+    <div class="sh"><h2>เกี่ยวกับ</h2><button id="abx">ปิด</button></div>
+    <div class="ab">
+      <dl>
+        <dt>เครื่องคิดเลขงานโครงสร้าง</dt><dd>เวอร์ชัน <b id="abv"></b> · <span id="abd"></span></dd>
+        <dt>มีอะไรใหม่</dt><dd><ul><li>ดินขุด / ดินถม งานฐานรากและงานใต้ดิน</li><li>Chair bar หรือลูกปูนคั่นตะแกรง และ Shear key รอยต่อพื้น</li><li>เหล็กยืนบ่อพัก และปลอกเสาใต้ดินสีเขียวพร้อมตะขอ 135°</li></ul></dd>
+        <dt>ข้อควรทราบ</dt><dd>ค่าเริ่มต้นและรูปเป็นตัวอย่างเพื่อประมาณปริมาณ ไม่ใช่แบบก่อสร้าง ให้ตรวจกับแบบและวิศวกรก่อนใช้งานจริง</dd>
+        <dt>ข้อมูลของคุณ</dt><dd>ค่าที่กรอกและประวัติเก็บไว้ในเครื่องนี้เท่านั้น</dd>
+      </dl>
+    </div>
+  </div>
+</aside>
 <aside id="hist" hidden>
   <div class="sheet" role="dialog" aria-label="ประวัติการคำนวณ">
     <div class="sh"><h2>ประวัติ</h2><button id="hclr">ล้างประวัติ</button><button id="hx">ปิด</button></div>
@@ -541,6 +561,30 @@ P.push({
   }
 });
 
+// ดินขุด/ดินถมฐานราก: บ่อขุด = แท่งปริซึมปลายตัด V = D/6 × (A ก้น + 4 A กลาง + A ปาก)
+P.push({
+  id: 'fexc', g: 'ftg', t: 'ดินขุด / ดินถม', fx: 'ดินขุด = D/6 × (A ก้น + 4·A กลาง + A ปาก) ; ดินถมกลับ = ดินขุด − (ทราย + คอนกรีตหยาบ + ฐาน + ตอม่อ)',
+  fields: [num('B', 'B ฐานกว้าง', 'mm', 1200), num('L', 'L ฐานยาว', 'mm', 1200), num('t', 't ฐานหนา', 'mm', 400), num('D', 'D ลึกขุดจากดินเดิม', 'mm', 1500),
+    num('e', 'ระยะเผื่อทำงานรอบฐานข้างละ', 'mm', 300), num('m', 'ลาดข้างบ่อ ราบ : ดิ่ง', '', 0), num('pb', 'ตอม่อ กว้าง', 'mm', 250), num('ph', 'ตอม่อ ยาว', 'mm', 250),
+    num('tl', 'คอนกรีตหยาบ หนา', 'mm', 50), num('ts', 'ทรายรองพื้น หนา', 'mm', 100), num('ol', 'หยาบ/ทราย ยื่นเกินข้างละ', 'mm', 100),
+    num('cf', 'เผื่อยุบตัวเมื่อบดอัด', '%', 25), num('sw', 'ดินพองตัวเมื่อขุด', '%', 25), num('nf', 'จำนวนฐาน', 'ฐาน', 1)],
+  calc(v) {
+    const a = v.B + 2 * v.e, b = v.L + 2 * v.e, A = a + 2 * v.m * v.D, Bt = b + 2 * v.m * v.D;
+    const Vx = v.D / 6 * (a * b + (a + A) * (b + Bt) + A * Bt) * v.nf / 1e9;
+    const pad = (v.B + 2 * v.ol) * (v.L + 2 * v.ol) * v.nf / 1e9, Vs = pad * v.ts, Vl = pad * v.tl, Vf = v.B * v.L * v.t * v.nf / 1e9;
+    const hp = Math.max(v.D - v.ts - v.tl - v.t, 0), Vp = v.pb * v.ph * hp * v.nf / 1e9;
+    const back = Math.max(Vx - Vs - Vl - Vf - Vp, 0), need = back * (1 + v.cf / 100), left = Vx - need;
+    const m3 = x => `${fm(x, 2)} m³`;
+    return { big: ['ดินขุด', fm(Vx, 2), 'm³'],
+      steps: [`ก้นบ่อ ${fm(a)} × ${fm(b)} ; ปากบ่อ ${fm(A)} × ${fm(Bt)} mm ; ลึก ${fm(v.D)} mm`, `ดินถมกลับ = ${fm(Vx, 2)} − ${fm(Vs + Vl + Vf + Vp, 2)} = ${fm(back, 2)} m³`,
+        `ดินที่ต้องใช้ (ก่อนบดอัด) = ${fm(back, 2)} × (1 + ${v.cf}%) = ${fm(need, 2)} m³`],
+      rows: [['ดินถมกลับ (บดอัดแล้ว)', m3(back)], ['ดินที่ต้องใช้ถม (รวมเผื่อยุบ)', m3(need)],
+        [left >= 0 ? 'ดินเหลือขนทิ้ง (หลังพองตัว)' : 'ดินต้องนำเข้าเพิ่ม (หลังพองตัว)', m3(Math.abs(left) * (1 + v.sw / 100))], ['ดินกองหลังขุด (พองตัว)', m3(Vx * (1 + v.sw / 100))],
+        ['ทรายรองพื้น', m3(Vs)], ['คอนกรีตหยาบ', m3(Vl)],
+        ...(v.D > 1500 && !(v.m > 0) ? [['ข้อควรระวัง', 'ขุดลึกเกิน 1.5 m ผนังดิ่ง ต้องมีค้ำยันหรือทำลาด']] : [])], val: Vx };
+  }
+});
+
 // ===== พื้น =====
 // Chair bar หนุนตะแกรงบน: สูง = t − 2C − 4db (นั่งบนตะแกรงล่าง) ; ตัดยาว = Head + 2 สูง + 2 Leg
 // Shear key (ร่องสี่เหลี่ยมคางหมู ปากกว้าง b ก้นแคบ 0.8b ลึก d) ; ไม้ทำร่อง = ความยาวรอยต่อ
@@ -716,6 +760,25 @@ P.push({
       rows: [...Object.entries(by).map(([k, o]) => [k, `${fm(o.m, 2)} m · ${fm(o.kg, 1)} kg`]), ['คอนกรีตรวม (รวมเผื่อ)', `${fm(conc, 2)} m³`], ...keyRows(B1.u, (2 * (B1.u.L + B1.u.W) - 4 * Wl.u.tw) / 1000), ['เทรอบ 1: พื้นล่าง + บ่อพัก', `${fm(p1, 2)} m³`], [`เทรอบ 2: ผนัง + เสา สูง ${fm(stop)} mm`, `${fm(p2, 2)} m³`], ['เทรอบ 3: ส่วนที่เหลือ + พื้นบน (เทจบ)', `${fm(p3, 2)} m³`], ['Water stop รวม', `${fm(Wl.r.wsm, 2)} m` + (Wl.r.rolls ? ` · ${fm(Wl.r.rolls)} ม้วน` : '')], ['ไม้แบบรวม', `${fm(fwA, 2)} m²`], ['ลวดผูกเหล็ก', `${fm(wire, 2)} kg`], ['เหล็กฝาบ่อ (แผ่น + ฉาก)', `${fm(lid, 1)} kg`], ['สลีฟท่อในพื้นบน', `${UG_SLEEVES.length} จุด`]], val: kg };
   }
 });
+// ดินขุด/ดินถมงานใต้ดิน: ขนาดบ่อดึงจากหน้าพื้นล่างและผนัง
+P.push({
+  id: 'ugx', g: 'ug', t: 'ดินขุด / ดินถม', fx: 'ดินขุด = บ่อหลัก (D/6 × ก้น+4·กลาง+ปาก) + บ่อพัก ; ดินถมกลับ = ดินขุด − ส่วนที่โครงสร้างแทนที่',
+  fields: [num('gl', 'ผิวบนพื้นบนต่ำกว่าดินเดิม (สูงกว่าใส่ค่าลบ)', 'mm', 0), num('e', 'ระยะเผื่อทำงานรอบพื้นล่างข้างละ', 'mm', 600), num('m', 'ลาดข้างบ่อ ราบ : ดิ่ง', '', 0.5),
+    num('cf', 'เผื่อยุบตัวเมื่อบดอัด', '%', 25), num('sw', 'ดินพองตัวเมื่อขุด', '%', 25)],
+  calc(v) {
+    const of = id => { const q = P.find(x => x.id === id); return numVals(q, valsOf(q)).v; }, b = of('ugb'), w = of('ugw');
+    const D = v.gl + w.H + b.t + b.tl + b.ts, BL = w.L + 2 * b.e, BW = w.W + 2 * b.e, a = BL + 2 * v.e, c = BW + 2 * v.e, A = a + 2 * v.m * D, C = c + 2 * v.m * D;
+    const main = D / 6 * (a * c + (a + A) * (c + C) + A * C) / 1e9, o = b.sump === '1' ? b.si + 2 * b.sw : 0;
+    const pit = o ? (o + 600) * (o + 600) * b.sd / 1e9 : 0, Vx = main + pit;
+    const Vs = BL * BW * b.ts / 1e9, Vl = BL * BW * b.tl / 1e9, Vb = BL * BW * b.t / 1e9, Vt = w.L * w.W * Math.max(Math.min(w.H, w.H + v.gl), 0) / 1e9, Vp = o * o * (o ? b.sd : 0) / 1e9;
+    const out = Vs + Vl + Vb + Vt + Vp, back = Math.max(Vx - out, 0), need = back * (1 + v.cf / 100), left = Vx - need, m3 = x => `${fm(x, 2)} m³`;
+    return { big: ['ดินขุด', fm(Vx, 2), 'm³'],
+      steps: [`ลึก = ${fm(v.gl)} + ${fm(w.H)} + ${fm(b.t)} + ${fm(b.tl)} + ${fm(b.ts)} = ${fm(D)} mm`, `ก้นบ่อ ${fm(a)} × ${fm(c)} ; ปากบ่อ ${fm(A)} × ${fm(C)} mm`, `ดินถมกลับ = ${fm(Vx, 2)} − ${fm(out, 2)} = ${fm(back, 2)} m³`],
+      rows: [['ขุดบ่อหลัก', m3(main)], ...(o ? [['ขุดบ่อพักเพิ่ม (เผื่อข้างละ 300)', m3(pit)]] : []), ['ดินถมกลับ (บดอัดแล้ว)', m3(back)], ['ดินที่ต้องใช้ถม (รวมเผื่อยุบ)', m3(need)],
+        [left >= 0 ? 'ดินเหลือขนทิ้ง (หลังพองตัว)' : 'ดินต้องนำเข้าเพิ่ม (หลังพองตัว)', m3(Math.abs(left) * (1 + v.sw / 100))], ['ดินกองหลังขุด (พองตัว)', m3(Vx * (1 + v.sw / 100))],
+        ...(D > 1500 ? [['ข้อควรระวัง', 'ขุดลึกเกิน 1.5 m ให้วิศวกรตรวจลาดบ่อ/ค้ำยัน และการระบายน้ำ']] : [])], val: Vx };
+  }
+});
 
 // ===== ลวดผูกเหล็ก =====
 // น้ำหนัก = จุดผูก × ความยาวต่อจุด × น้ำหนักลวดต่อเมตร × (1 + เผื่อ%) ; พื้นผูกเว้นเส้น (ครึ่งหนึ่ง) ส่วนอื่นผูกครบ
@@ -831,8 +894,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const KEY = 'struct-calc-v1';
 
 // ภาพประกอบตามสูตร
-const PIC = { bmain: 'bar', cmain: 'bar', bstir: 'sec', bd: 'sec', bsum: 'sec', ctie: 'sec', csum: 'sec', fsum: 'mesh', ssum: 'mesh',
-  bcount: 'cnt', ccount: 'cnt', ugb: 'ug', ugw: 'ug', ugc: 'ug', ugt: 'ug', ugo: 'ugo', ugs: 'ug', fwb: 'fb', fwc: 'fc', fwf: 'ff', fws: 'fs' };
+const PIC = { bmain: 'bar', cmain: 'bar', bstir: 'sec', bd: 'sec', bsum: 'sec', ctie: 'sec', csum: 'sec', fsum: 'mesh', ssum: 'mesh', fexc: 'exc',
+  bcount: 'cnt', ccount: 'cnt', ugb: 'ug', ugw: 'ug', ugc: 'ug', ugt: 'ug', ugo: 'ugo', ugs: 'ug', ugx: 'exc', fwb: 'fb', fwc: 'fc', fwf: 'ff', fws: 'fs' };
 
 let S = { tab: 'beam', pre: {}, vals: {}, expr: '', done: false, sci: false, rad: false, second: false, mem: 0, spd: 1, spin: !(self.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), hist: [] };
 function load(d) {
@@ -1068,6 +1131,15 @@ function drawPic(p, v) {
   if (!k) return;
   let s = '';
   const T = (x, y, t, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}">${esc(t)}</text>`;
+  if (k === 'exc') {
+    const sl = Math.min(v.m * 60, 45), rect = (x, y, w, h, c) => `<rect class="conc" x="${x}" y="${y}" width="${w}" height="${h}"${c ? ` style="fill:${c}"` : ''}/>`;
+    el.innerHTML = `<path class="dim" style="fill:#c8a26b33;stroke:#8b5a2b;stroke-width:2" d="M10 30H${70 - sl}L70 170H250L${250 + sl} 30H310"/>`
+      + rect(100, 158, 120, 12, '#e7d29a') + rect(100, 150, 120, 8) + rect(112, 115, 96, 35) + (p.id === 'ugx' ? rect(120, 30, 80, 85) : rect(146, 30, 28, 85))
+      + T(160, 20, p.id === 'ugx' ? 'พื้นบน' : 'ตอม่อ') + T(160, 137, p.id === 'ugx' ? 'พื้นล่าง' : 'ฐานราก') + T(230, 156, 'หยาบ', 'start') + T(230, 169, 'ทราย', 'start') + T(160, 188, `ก้นบ่อ = ${p.id === 'ugx' ? 'พื้นล่าง' : 'ฐาน'} + 2×${fm(v.e)}`)
+      + T(p.id === 'ugx' ? 78 : 92, 80, 'ดินถมกลับ') + T(p.id === 'ugx' ? 245 : 228, 80, p.id === 'ugx' ? 'ดินถมกลับ' : `D ${fm(v.D)}`);
+    el.setAttribute('viewBox', '0 0 320 196');
+    return;
+  }
   if (k === 'ug') {
     // รูปตัดตามแบบ (ไม่ตามสเกลทุกส่วน)
     const on = x => p.id === x || p.id === 'ugs' ? ' style="fill:#7d97ff;fill-opacity:.55"' : '';
@@ -1275,6 +1347,12 @@ $('mf').onclick = () => { S.sci = true; drawSci(); drawCalc(); };
 $('cv').onclick = () => { const t = $('cv').textContent.replace(/,/g, ''); navigator.clipboard?.writeText(t).then(() => flash('คัดลอก ' + t), () => {}); };
 $('hb').onclick = () => { $('hist').hidden = false; $('hx').focus(); };
 $('hx').onclick = () => { $('hist').hidden = true; };
+// เวอร์ชันแอป: แก้เลขและวันที่ตรงนี้เมื่อออกรุ่นใหม่
+const APP_VERSION = '1.0.0', APP_DATE = '24 ธ.ค. 2026';
+$('abv').textContent = APP_VERSION; $('abd').textContent = APP_DATE;
+$('abt').onclick = () => { $('about').hidden = false; $('abx').focus(); };
+$('abx').onclick = () => { $('about').hidden = true; $('abt').focus(); };
+$('about').onclick = e => { if (e.target.id === 'about') $('about').hidden = true; };
 let armed = 0;
 $('hclr').onclick = () => {
   if (!S.hist.length) return;
@@ -1418,6 +1496,7 @@ function scene(p, v) {
     legs.forEach(l => ln(l, 'stir', 2));
   };
   const g = p.g, id = p.id;
+  V3.ug = g === 'ug'; // ใต้ดิน: ปลอกสีเขียวให้แยกจากเหล็กเมน
   $('vmode').hidden = !(g === 'beam' || g === 'col') || id === 'bconc' || id === 'cconc';
   if (g === 'beam' || id === 'fwb') {
     const b = v.b || 200, h = v.h || 400;
@@ -1478,6 +1557,16 @@ function scene(p, v) {
       else { const ne = Math.floor(v.Le / v.s1) + 1; for (let i = 0; i < ne; i++) pos.push(i * v.s1, H - i * v.s1); const Lm = H - 2 * v.Le, nm = Lm > 0 ? Math.max(Math.ceil(Lm / v.s2) - 1, 0) : 0; for (let i = 1; i <= nm; i++) pos.push(v.Le + i * Lm / (nm + 1)); }
       pos.slice(0, 150).sort((m, n) => m - n).forEach((z, i) => { loop([[C, C, z], [b - C, C, z], [b - C, h - C, z], [C, h - C, z]], stirR(barD(v.bs || (id === 'ctie' ? v.bar : 'RB6')) || 6, d)); tails((u, w) => [i % 2 ? b - C - u : C + u, C + w, z], barD(v.bs || (id === 'ctie' ? v.bar : 'RB6')) || 6, d); });
     }
+  } else if (id === 'fexc') {
+    const z0 = 0, zs = v.ts, zl = zs + v.tl, zf = zl + v.t, o = v.ol, cx = v.B / 2, cy = v.L / 2;
+    box(B, [-o, -o, z0], [v.B + 2 * o, v.L + 2 * o, v.ts], 'fw');
+    box(B, [-o, -o, zs], [v.B + 2 * o, v.L + 2 * o, v.tl], 'conc');
+    box(B, [0, 0, zl], [v.B, v.L, v.t], 'conc');
+    box(B, [cx - v.pb / 2, cy - v.ph / 2, zf], [v.pb, v.ph, Math.max(v.D - zf, 0)], 'conc');
+    const ring = (g2, z) => [[-g2, -g2, z], [v.B + g2, -g2, z], [v.B + g2, v.L + g2, z], [-g2, v.L + g2, z]];
+    const lo = ring(v.e, 0), hi = ring(v.e + v.m * v.D, v.D);
+    B.out = [[...lo, lo[0]], [...hi, hi[0]], ...lo.map((pt, i) => [pt, hi[i]])];
+    for (const q of [...lo, ...hi]) box(B, q, [0, 0, 0], 'conc'); // ให้กรอบภาพครอบบ่อขุด
   } else if (g === 'ftg' || id === 'fwf') {
     const Bx = v.B || 1200, Ly = v.L || 1200, t = v.t || 400;
     box(B, [0, 0, 0], [Bx, Ly, t], 'conc');
@@ -1512,6 +1601,18 @@ function scene(p, v) {
         for (let i = 0; i < Math.min(Y.n, 50); i++) { const x = C + i * (Lx - 2 * C) / Math.max(Y.n - 1, 1); ln([[x, C, z + d], [x, Ly - C, z + d]], 'bar', 1.5); }
       }
     }
+  } else if (id === 'ugx') {
+    const of = q => { const x = P.find(y => y.id === q); return numVals(x, valsOf(x)).v; }, b = of('ugb'), w = of('ugw');
+    const D = v.gl + w.H + b.t + b.tl + b.ts, e0 = b.e, zb = -b.t - b.tl - b.ts, top = D + zb;
+    box(B, [-e0, -e0, zb], [w.L + 2 * e0, w.W + 2 * e0, b.ts], 'fw');
+    box(B, [-e0, -e0, zb + b.ts], [w.L + 2 * e0, w.W + 2 * e0, b.tl], 'conc');
+    box(B, [-e0, -e0, -b.t], [w.L + 2 * e0, w.W + 2 * e0, b.t], 'conc');
+    box(B, [0, 0, 0], [w.L, w.W, w.H], 'conc');
+    if (b.sump === '1') { const o = b.si + 2 * b.sw; box(B, [w.L / 2 - o / 2, (w.W - o) / 2, -b.sd - b.t], [o, o, b.sd], 'conc'); }
+    const ring = (g2, z) => [[-e0 - g2, -e0 - g2, z], [w.L + e0 + g2, -e0 - g2, z], [w.L + e0 + g2, w.W + e0 + g2, z], [-e0 - g2, w.W + e0 + g2, z]];
+    const lo = ring(v.e, zb), hi = ring(v.e + v.m * D, top);
+    B.out = [[...lo, lo[0]], [...hi, hi[0]], ...lo.map((pt, i) => [pt, hi[i]])];
+    for (const q of [...lo, ...hi]) box(B, q, [0, 0, 0], 'conc');
   } else if (g === 'ug') {
     const u = x => numVals(P.find(q => q.id === x), valsOf(P.find(q => q.id === x))).v, part = x => id === x || id === 'ugs';
     const vb = u('ugb'), vw = u('ugw'), vc = u('ugc'), vt = u('ugt');
@@ -1576,7 +1677,10 @@ function scene(p, v) {
         const x0 = x - vc.b / 2, y0 = y - vc.h / 2;
         box(B, [x0, y0, 0], [vc.b, vc.h, H], 'conc');
         for (const [bx, by] of [[c, c], [vc.b - c, c], [vc.b - c, vc.h - c], [c, vc.h - c]]) ln([[x0 + bx, y0 + by, -300], [x0 + bx, y0 + by, H + 150]], 'cbar', 2);
-        for (let z = 50; z < H; z += Math.max(vc.s, 100)) loop([[x0 + c, y0 + c, z], [x0 + vc.b - c, y0 + c, z], [x0 + vc.b - c, y0 + vc.h - c, z], [x0 + c, y0 + vc.h - c, z]], 25);
+        for (let z = 50, i = 0; z < H; z += Math.max(vc.s, 100), i++) {
+          loop([[x0 + c, y0 + c, z], [x0 + vc.b - c, y0 + c, z], [x0 + vc.b - c, y0 + vc.h - c, z], [x0 + c, y0 + vc.h - c, z]], 25);
+          tails((u, w) => [i % 2 ? x0 + vc.b - c - u : x0 + c + u, y0 + c + w, z], barD(vc.bs) || 6, barD(vc.bar) || 16);
+        }
       }
     }
     const vo = u('ugo'), holes = ugOpenings(vo, vt.W);
@@ -1720,7 +1824,7 @@ function colors() {
   const c = dark
     ? { conc: '#9aa4cc', bar: '#7d97ff', stir: '#7d97ff', fw: '#d99a4a', prop: '#7d97ff', ink: '#e8ecff', steel: '#a9b2c2', tim: '#9a6a36' }
     : { conc: '#4a5275', bar: '#1240e0', stir: '#1240e0', fw: '#c98a3a', prop: '#1240e0', ink: '#0b0f1a', steel: '#7b8494', tim: '#9a6a36' };
-  return { ...c, spacer: '#a8abb0', wire: '#4a4a4a', cbar: c.bar, lid: '#d0342c', slv: '#e8780a', chr: '#15803d', key: '#8b5a2b', ...V3.col }; // สีที่ผู้ใช้เลือกทับสีตามธีม
+  return { ...c, spacer: '#a8abb0', wire: '#4a4a4a', cbar: c.bar, lid: '#d0342c', slv: '#e8780a', chr: '#15803d', key: '#8b5a2b', ...(V3.ug ? { stir: '#00a651' } : {}), ...V3.col }; // สีที่ผู้ใช้เลือกทับสีตามธีม
 }
 // สีชุด Index Colors 1–9 แบบ AutoCAD
 const ACI = [['แดง', '#ff0000'], ['เหลือง', '#ffff00'], ['เขียว', '#00ff00'], ['ฟ้า', '#00ffff'], ['น้ำเงิน', '#0000ff'], ['ม่วงแดง', '#ff00ff'], ['ขาว', '#ffffff'], ['เทาเข้ม', '#808080'], ['เทาอ่อน', '#c0c0c0']];
