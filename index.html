@@ -819,8 +819,8 @@ function fireOf(f) {
 }
 P.push({
   id: 'ugfp', g: 'ug', t: 'สปริงเกอร์ดับเพลิง', fx: 'Q = หัวที่ทำงาน × K × √P ; น้ำที่ต้องมี = อัตราปั๊ม × เวลา',
-  fields: [num('n', 'หัวสปริงเกอร์ที่ทำงานพร้อมกัน', 'หัว', 10), num('k', 'K factor', '', 5.6), num('p', 'แรงดันที่หัวปลายสุด', 'psi', 20), num('hose', 'สายฉีดน้ำดับเพลิง (hose)', 'gpm', 0),
-    num('pump', 'ปั๊มดับเพลิง', 'gpm', 500), num('dur', 'เวลาที่ต้องจ่ายน้ำ', 'นาที', 60), num('area', 'พื้นที่ต่อหัว', 'm²', 12), num('dead', 'น้ำก้นบ่อที่ดูดไม่ได้ (สูง)', 'mm', 150), num('minpc', 'เตือนเมื่อระดับน้ำไม่เกิน', '%', 75)],
+  fields: [num('n', 'หัวสปริงเกอร์ที่ทำงานพร้อมกัน', 'หัว', 12), num('k', 'K factor', '', 8), num('p', 'แรงดันที่หัวปลายสุด', 'psi', 50), num('hose', 'สายฉีดน้ำดับเพลิง (hose)', 'gpm', 0),
+    num('pump', 'ปั๊มดับเพลิง', 'gpm', 750), num('dur', 'เวลาที่ต้องจ่ายน้ำ', 'นาที', 30), num('area', 'พื้นที่ต่อหัว', 'm²', 9.3), num('dead', 'น้ำก้นบ่อที่ดูดไม่ได้ (สูง)', 'mm', 150), num('minpc', 'เตือนเมื่อระดับน้ำไม่เกิน', '%', 75)],
   calc(v) {
     const r = fireOf(v), m3 = x => `${fm(x, 2)} m³`, mark = c => c ? '✅ ' : '❌ ';
     return { big: ['น้ำใช้ได้ในบ่อ', fm(r.use, 2), 'm³'],
@@ -1421,7 +1421,7 @@ $('cv').onclick = () => { const t = $('cv').textContent.replace(/,/g, ''); navig
 $('hb').onclick = () => { $('hist').hidden = false; $('hx').focus(); };
 $('hx').onclick = () => { $('hist').hidden = true; };
 // เวอร์ชันแอป: แก้เลขและวันที่ตรงนี้เมื่อออกรุ่นใหม่
-const APP_VERSION = '1.1.1', APP_DATE = '24 ธ.ค. 2026';
+const APP_VERSION = '1.1.2', APP_DATE = '24 ธ.ค. 2026';
 $('abv').textContent = APP_VERSION; $('abd').textContent = APP_DATE;
 $('abt').onclick = () => { $('about').hidden = false; $('abx').focus(); };
 $('abx').onclick = () => { $('about').hidden = true; $('abt').focus(); };

@@ -1,6 +1,6 @@
 // Service worker: keeps the app's files on the device so it opens offline after the first visit.
 // BUMP `VERSION` every time any cached file changes, otherwise installed copies keep the old files.
-const VERSION = 'struct-04cfd734';
+const VERSION = 'struct-5cece8d9';
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener('install', (e) => {
