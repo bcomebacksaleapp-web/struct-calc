@@ -295,7 +295,7 @@ body.modern{--surface:light-dark(#fff,#11162a);--soft:light-dark(#e8edff,#1b2650
     <div class="ab">
       <dl>
         <dt>เครื่องคิดเลขงานโครงสร้าง</dt><dd>เวอร์ชัน <b id="abv"></b> · <span id="abd"></span></dd>
-        <dt>มีอะไรใหม่</dt><dd><ul><li>งานใต้ดิน: จำลองน้ำในบ่อ 3D และเช็กน้ำกับสปริงเกอร์ดับเพลิง</li><li>สัดส่วนเหล็กแยกตามส่วน ในสรุปรวมทั้งบ่อ</li><li>ดินขุด / ดินถม งานฐานรากและงานใต้ดิน</li><li>Chair bar หรือลูกปูนคั่นตะแกรง และ Shear key รอยต่อพื้น</li><li>เหล็กยืนบ่อพัก และปลอกเสาใต้ดินสีเขียวพร้อมตะขอ 135°</li></ul></dd>
+        <dt>มีอะไรใหม่</dt><dd><ul><li>เตือนน้ำในบ่อไม่เกิน 75% และเลือกสีท่อ / ท่อมุมโค้ง</li><li>งานใต้ดิน: จำลองน้ำในบ่อ 3D และเช็กน้ำกับสปริงเกอร์ดับเพลิง</li><li>สัดส่วนเหล็กแยกตามส่วน ในสรุปรวมทั้งบ่อ</li><li>ดินขุด / ดินถม งานฐานรากและงานใต้ดิน</li><li>Chair bar หรือลูกปูนคั่นตะแกรง และ Shear key รอยต่อพื้น</li><li>เหล็กยืนบ่อพัก และปลอกเสาใต้ดินสีเขียวพร้อมตะขอ 135°</li></ul></dd>
         <dt>ข้อควรทราบ</dt><dd>ค่าเริ่มต้นและรูปเป็นตัวอย่างเพื่อประมาณปริมาณ ไม่ใช่แบบก่อสร้าง ให้ตรวจกับแบบและวิศวกรก่อนใช้งานจริง</dd>
         <dt>ข้อมูลของคุณ</dt><dd>ค่าที่กรอกและประวัติเก็บไว้ในเครื่องนี้เท่านั้น</dd>
       </dl>
@@ -315,7 +315,7 @@ body.modern{--surface:light-dark(#fff,#11162a);--soft:light-dark(#e8edff,#1b2650
       <div id="sbig" class="sbig"></div>
       <div class="sgrid">
         <figure id="s3d"><figcaption>รูป 3D · ลากนิ้วเพื่อหมุน · ใช้ 2 นิ้วเพื่อซูมและเลื่อน</figcaption><canvas id="v3" aria-label="ภาพ 3 มิติ หมุนได้"></canvas>
-          <div class="zb"><button id="zin" aria-label="ขยาย">+</button><button id="zout" aria-label="ย่อ">−</button><button id="zres">มุมเริ่มต้น</button><button id="vmode"></button><button id="vmetal" type="button"></button><div id="vcol" class="vc"><button id="vfold" type="button" aria-controls="vbody"></button><div id="vbody" class="vc"><div class="vr"><b>เหล็กเมน</b><span class="sw" data-k="bar" role="group" aria-label="สีเหล็กเมน"></span><label class="more"><input type="color" id="cbar" aria-label="สีอื่นของเหล็กเมน" title="สีอื่น…"></label><label class="lw">หนา <input type="range" data-k="bar" min="0.25" max="3" step="0.25" value="0.5" aria-label="ความหนาเส้นเหล็กคาน"><output></output></label></div><div class="vr"><b>เหล็กเสา</b><span class="sw" data-k="cbar" role="group" aria-label="สีเหล็กเสา"></span><label class="more"><input type="color" id="ccbar" aria-label="สีอื่นของเหล็กเสา" title="สีอื่น…"></label><label class="lw">หนา <input type="range" data-k="cbar" min="0.25" max="3" step="0.25" value="0.5" aria-label="ความหนาเส้นเหล็กเสา"><output></output></label></div><div class="vr"><b>ปลอก</b><span class="sw" data-k="stir" role="group" aria-label="สีปลอก"></span><label class="more"><input type="color" id="cstir" aria-label="สีอื่นของปลอก" title="สีอื่น…"></label><label class="lw">หนา <input type="range" data-k="stir" min="0.25" max="3" step="0.25" value="0.5" aria-label="ความหนาเส้นปลอก"><output></output></label></div><div class="vr"><b>Chair bar</b><span class="sw" data-k="chr" role="group" aria-label="สี Chair bar"></span><label class="more"><input type="color" id="cchr" aria-label="สีอื่นของ Chair bar" title="สีอื่น…"></label><label class="lw">หนา <input type="range" data-k="chr" min="0.25" max="3" step="0.25" value="0.5" aria-label="ความหนาเส้น Chair bar"><output></output></label></div><details class="tip"><summary>💡 ทริค: เหล็กไหนใช้สีอะไร</summary><ul><li><i style="background:#ff0000"></i><b>เหล็กคาน: แดง</b> เหล็กรับแรงหลัก ให้เด่นที่สุด</li><li><i style="background:#0000ff"></i><b>เหล็กเสา: น้ำเงิน</b> ตัดกับสีแดง เห็นจุดที่คานฝังเข้าเสา</li><li><i style="background:#00ff00"></i><b>ปลอก: เขียว</b> แยกจากเหล็กยาว นับวงง่าย ใช้เส้นบาง 0.5–1×</li><li>พื้นสว่างหรือจะพิมพ์ เลี่ยงเหลือง ฟ้า ขาว เพราะมองจาง</li></ul><p>เป็นคำแนะนำเพื่อให้ดูง่าย ไม่ใช่มาตรฐานงานเขียนแบบ</p><button type="button" id="crec">ใช้ชุดสีแนะนำ</button></details><button id="cdef" type="button">↺ ค่าเดิม</button></div></div><label class="tick" id="tiew"><input type="checkbox" id="vtie"> โชว์ลวดผูก</label><label class="tick" id="sprw" hidden><input type="checkbox" id="spr" checked> แสดงสปริงเกอร์</label><label class="tick"><input type="checkbox" id="spin"> หมุนอัตโนมัติ</label><label class="tick" id="realw" hidden><input type="checkbox" id="real"> ไม้แบบเหมือนจริง</label><label class="spd" for="spd">ความเร็ว <select id="spd"><option value="0.25">x0.25</option><option value="0.5">x0.5</option><option value="1">x1</option><option value="2">x2</option></select></label></div></figure>
+          <div class="zb"><button id="zin" aria-label="ขยาย">+</button><button id="zout" aria-label="ย่อ">−</button><button id="zres">มุมเริ่มต้น</button><button id="vmode"></button><button id="vmetal" type="button"></button><div id="vcol" class="vc"><button id="vfold" type="button" aria-controls="vbody"></button><div id="vbody" class="vc"><div class="vr"><b>เหล็กเมน</b><span class="sw" data-k="bar" role="group" aria-label="สีเหล็กเมน"></span><label class="more"><input type="color" id="cbar" aria-label="สีอื่นของเหล็กเมน" title="สีอื่น…"></label><label class="lw">หนา <input type="range" data-k="bar" min="0.25" max="3" step="0.25" value="0.5" aria-label="ความหนาเส้นเหล็กคาน"><output></output></label></div><div class="vr"><b>เหล็กเสา</b><span class="sw" data-k="cbar" role="group" aria-label="สีเหล็กเสา"></span><label class="more"><input type="color" id="ccbar" aria-label="สีอื่นของเหล็กเสา" title="สีอื่น…"></label><label class="lw">หนา <input type="range" data-k="cbar" min="0.25" max="3" step="0.25" value="0.5" aria-label="ความหนาเส้นเหล็กเสา"><output></output></label></div><div class="vr"><b>ปลอก</b><span class="sw" data-k="stir" role="group" aria-label="สีปลอก"></span><label class="more"><input type="color" id="cstir" aria-label="สีอื่นของปลอก" title="สีอื่น…"></label><label class="lw">หนา <input type="range" data-k="stir" min="0.25" max="3" step="0.25" value="0.5" aria-label="ความหนาเส้นปลอก"><output></output></label></div><div class="vr"><b>Chair bar</b><span class="sw" data-k="chr" role="group" aria-label="สี Chair bar"></span><label class="more"><input type="color" id="cchr" aria-label="สีอื่นของ Chair bar" title="สีอื่น…"></label><label class="lw">หนา <input type="range" data-k="chr" min="0.25" max="3" step="0.25" value="0.5" aria-label="ความหนาเส้น Chair bar"><output></output></label></div><details class="tip"><summary>💡 ทริค: เหล็กไหนใช้สีอะไร</summary><ul><li><i style="background:#ff0000"></i><b>เหล็กคาน: แดง</b> เหล็กรับแรงหลัก ให้เด่นที่สุด</li><li><i style="background:#0000ff"></i><b>เหล็กเสา: น้ำเงิน</b> ตัดกับสีแดง เห็นจุดที่คานฝังเข้าเสา</li><li><i style="background:#00ff00"></i><b>ปลอก: เขียว</b> แยกจากเหล็กยาว นับวงง่าย ใช้เส้นบาง 0.5–1×</li><li>พื้นสว่างหรือจะพิมพ์ เลี่ยงเหลือง ฟ้า ขาว เพราะมองจาง</li></ul><p>เป็นคำแนะนำเพื่อให้ดูง่าย ไม่ใช่มาตรฐานงานเขียนแบบ</p><button type="button" id="crec">ใช้ชุดสีแนะนำ</button></details><button id="cdef" type="button">↺ ค่าเดิม</button></div></div><label class="tick" id="tiew"><input type="checkbox" id="vtie"> โชว์ลวดผูก</label><label class="tick" id="sprw" hidden><input type="checkbox" id="spr" checked> แสดงสปริงเกอร์</label><span id="sprx" hidden style="display:inline-flex;gap:14px;align-items:center;flex-wrap:wrap"><label class="tick"><input type="checkbox" id="sprr" checked> ท่อมุมโค้ง</label><span style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap">สีท่อ <span class="sw" id="sprsw" role="group" aria-label="สีท่อ (Index Color)"></span><label class="more"><input type="color" id="sprc" value="#d0342c" aria-label="สีอื่นของท่อ" title="สีอื่น…"></label></span></span><label class="tick"><input type="checkbox" id="spin"> หมุนอัตโนมัติ</label><label class="tick" id="realw" hidden><input type="checkbox" id="real"> ไม้แบบเหมือนจริง</label><label class="spd" for="spd">ความเร็ว <select id="spd"><option value="0.25">x0.25</option><option value="0.5">x0.5</option><option value="1">x1</option><option value="2">x2</option></select></label></div></figure>
         <figure id="s2d"><figcaption>รูป 2D</figcaption><svg id="s2dsvg" viewBox="0 0 320 150"></svg></figure>
       </div>
       <h3>ผลลัพธ์</h3><table id="sres" class="stab"></table>
@@ -804,7 +804,7 @@ P.push({
     return { big: ['ปริมาณน้ำ', fm(t.V, 2), 'm³'],
       steps: [`ภายในบ่อ ${fm(t.x1 - t.x0)} × ${fm(t.y1 - t.y0)} mm ; สูงใส ${fm(t.hc)} mm ; พื้นที่ผิวน้ำ ${fm(t.net / 1e6, 2)} m²`, `ระดับน้ำ ${fm(t.h)} mm = ${fm(t.pc, 1)}%`, `น้ำ = บ่อหลัก ${fm(Math.min(t.main, t.V), 2)} + บ่อพัก ${fm(Math.min(t.sump, t.V), 2)} = ${m3(t.V)}`],
       rows: [['ปริมาณน้ำ', `${fm(t.V * 1000)} ลิตร`], ['ระดับน้ำ', `${fm(t.h)} mm (${fm(t.pc, 1)}%)`], ['ว่างเหนือผิวน้ำ', `${fm(t.hc - t.h)} mm`], ['ความจุเต็มบ่อ (100%)', m3(t.full)], ['เติมได้อีก', m3(Math.max(t.full - t.V, 0))],
-        ['น้ำหนักน้ำ', `${fm(t.V, 1)} ตัน`], ['ระดับน้ำเปลี่ยน 100 mm', m3(t.net * 100 / 1e9)], ...(() => { const q = P.find(x => x.id === 'ugfp'), r = fireOf(numVals(q, valsOf(q)).v); return [['พอสำหรับดับเพลิง', `${r.ok ? '✅ พอ' : '❌ ไม่พอ'} (ใช้ได้ ${fm(r.use, 2)} / ต้องมี ${fm(r.need, 2)} m³)`]]; })(), ...(v.by === 'q' && v.q > t.full ? [['เกินความจุ', `${m3(v.q - t.full)} (คิดเท่าความจุ)`]] : [])], val: t.V };
+        ['น้ำหนักน้ำ', `${fm(t.V, 1)} ตัน`], ['ระดับน้ำเปลี่ยน 100 mm', m3(t.net * 100 / 1e9)], ...(() => { const q = P.find(x => x.id === 'ugfp'), r = fireOf(numVals(q, valsOf(q)).v); return [...(r.lvOk ? [] : [['⚠️ เตือน', `น้ำในบ่อ ${fm(t.pc, 1)}% ต้องมากกว่า ${fm(r.minpc)}% (สูงกว่า ${fm(t.hc * r.minpc / 100)} mm)`]]), ['พอสำหรับดับเพลิง', `${r.ok ? '✅ ผ่าน' : '❌ ไม่ผ่าน'} (ใช้ได้ ${fm(r.use, 2)} / ต้องมี ${fm(r.need, 2)} m³)`]]; })(), ...(v.by === 'q' && v.q > t.full ? [['เกินความจุ', `${m3(v.q - t.full)} (คิดเท่าความจุ)`]] : [])], val: t.V };
   }
 });
 // ระบบดับเพลิง: Q = จำนวนหัว × K × √P (gpm สหรัฐ) ; ปริมาณน้ำใช้ได้ดึงจากหน้าจำลองน้ำในบ่อ (ไม่นับบ่อพักและน้ำก้นบ่อ)
@@ -814,19 +814,19 @@ function fireOf(f) {
   const spr = f.n * f.k * Math.sqrt(Math.max(f.p, 0)), dem = spr + f.hose, lpm = f.pump * GPM;
   const need = lpm * f.dur / 1000, needD = dem * GPM * f.dur / 1000, dead = t.net * Math.min(f.dead, t.hc) / 1e9;
   const inMain = Math.max(t.V - t.sump, 0), use = Math.max(inMain - dead, 0), cap = Math.max(t.net * t.hc / 1e9 - dead, 0);
-  const lvNeed = Math.min(f.dead, t.hc) + need * 1e9 / t.net;
-  return { t, spr, dem, lpm, need, needD, dead, use, cap, lvNeed, min: lpm > 0 ? use * 1000 / lpm : 0, pumpOk: f.pump >= dem, ok: use >= need && f.pump >= dem };
+  const lvNeed = Math.min(f.dead, t.hc) + need * 1e9 / t.net, lvOk = t.pc > f.minpc + 1e-6;
+  return { t, spr, dem, lpm, need, needD, dead, use, cap, lvNeed, min: lpm > 0 ? use * 1000 / lpm : 0, pumpOk: f.pump >= dem, lvOk, minpc: f.minpc, ok: use >= need && f.pump >= dem && lvOk };
 }
 P.push({
   id: 'ugfp', g: 'ug', t: 'สปริงเกอร์ดับเพลิง', fx: 'Q = หัวที่ทำงาน × K × √P ; น้ำที่ต้องมี = อัตราปั๊ม × เวลา',
   fields: [num('n', 'หัวสปริงเกอร์ที่ทำงานพร้อมกัน', 'หัว', 10), num('k', 'K factor', '', 5.6), num('p', 'แรงดันที่หัวปลายสุด', 'psi', 20), num('hose', 'สายฉีดน้ำดับเพลิง (hose)', 'gpm', 0),
-    num('pump', 'ปั๊มดับเพลิง', 'gpm', 500), num('dur', 'เวลาที่ต้องจ่ายน้ำ', 'นาที', 60), num('area', 'พื้นที่ต่อหัว', 'm²', 12), num('dead', 'น้ำก้นบ่อที่ดูดไม่ได้ (สูง)', 'mm', 150)],
+    num('pump', 'ปั๊มดับเพลิง', 'gpm', 500), num('dur', 'เวลาที่ต้องจ่ายน้ำ', 'นาที', 60), num('area', 'พื้นที่ต่อหัว', 'm²', 12), num('dead', 'น้ำก้นบ่อที่ดูดไม่ได้ (สูง)', 'mm', 150), num('minpc', 'เตือนเมื่อระดับน้ำไม่เกิน', '%', 75)],
   calc(v) {
     const r = fireOf(v), m3 = x => `${fm(x, 2)} m³`, mark = c => c ? '✅ ' : '❌ ';
     return { big: ['น้ำใช้ได้ในบ่อ', fm(r.use, 2), 'm³'],
       steps: [`สปริงเกอร์ = ${fm(v.n)} × ${fm(v.k, 1)} × √${fm(v.p)} = ${fm(r.spr, 2)} gpm`, `รวม hose = ${fm(r.dem, 0)} gpm ; ปั๊ม ${fm(v.pump)} gpm = ${fm(r.lpm)} ลิตร/นาที`,
         `ต้องมีน้ำ = ${fm(r.lpm)} × ${fm(v.dur)} นาที = ${m3(r.need)}`, `น้ำในบ่อตอนนี้ ระดับ ${fm(r.t.h)} mm (${fm(r.t.pc, 1)}%) หักบ่อพักและก้นบ่อ = ${m3(r.use)}`],
-      rows: [['ผลตรวจ', r.ok ? '✅ พอใช้งาน' : '❌ ไม่พอ'], ['ปั๊มเทียบความต้องการ', `${mark(r.pumpOk)}${fm(v.pump)} / ${fm(r.dem, 0)} gpm`],
+      rows: [['ผลตรวจ', r.ok ? '✅ พอใช้งาน' : '❌ ไม่ผ่าน'], ...(r.lvOk ? [] : [['⚠️ เตือน', `ระดับน้ำ ${fm(r.t.pc, 1)}% ต้องมากกว่า ${fm(v.minpc)}%`]]), ['ระดับน้ำเทียบเกณฑ์', `${mark(r.lvOk)}${fm(r.t.pc, 1)}% / มากกว่า ${fm(v.minpc)}%`], ['ปั๊มเทียบความต้องการ', `${mark(r.pumpOk)}${fm(v.pump)} / ${fm(r.dem, 0)} gpm`],
         ['น้ำเทียบที่ต้องมี (ตามปั๊ม)', `${mark(r.use >= r.need)}${fm(r.use, 2)} / ${fm(r.need, 2)} m³`], [r.use >= r.need ? 'น้ำเหลือเกิน' : 'น้ำขาด', m3(Math.abs(r.use - r.need))],
         ['จ่ายน้ำได้นาน', `${fm(r.min, 1)} นาที (ต้องการ ${fm(v.dur)})`], ['ระดับน้ำต่ำสุดที่ต้องรักษา', r.lvNeed <= r.t.hc ? `${fm(Math.ceil(r.lvNeed))} mm (${fm(r.lvNeed / r.t.hc * 100, 1)}%)` : '❌ เกินความสูงบ่อ'],
         ['ความจุใช้ได้เมื่อเต็มบ่อ', `${mark(r.cap >= r.need)}${m3(r.cap)}`], ['ถ้าคิดตามความต้องการจริง (ไม่ใช่ปั๊ม)', m3(r.needD)], ['พื้นที่ที่หัวทำงานครอบคลุม', `${fm(v.n * v.area, 1)} m²`]], val: r.use };
@@ -1192,7 +1192,7 @@ function drawPic(p, v) {
       + pipe('M120 214V136H170') + `<circle cx="184" cy="136" r="14" style="fill:#fff;stroke:#d0342c;stroke-width:3"/><path d="M178 128l14 8l-14 8z" style="fill:#d0342c"/>` + pipe('M198 136H222V40H40M222 90H40')
       + Array.from({ length: n }, (_, i) => head(52 + (i % per) * (158 / Math.max(per - 1, 1)), i < per ? 40 : 90)).join('')
       + T(79, 240, `น้ำใช้ได้ ${fm(r.use, 1)} m³`) + T(184, 166, `ปั๊ม ${fm(v.pump)} gpm`) + T(160, 12, `หัว K${fm(v.k, 1)} ที่ทำงาน ${fm(v.n)} หัว = ${fm(r.spr, 0)} gpm`)
-      + `<text x="300" y="214" text-anchor="end" style="fill:${ok};font-weight:700;font-size:15px">${r.ok ? '✓ พอ' : '✗ ไม่พอ'}</text>` + T(300, 232, `ต้องมี ${fm(r.need, 1)} m³`, 'end');
+      + `<text x="300" y="214" text-anchor="end" style="fill:${ok};font-weight:700;font-size:15px">${r.ok ? '✓ พอ' : r.lvOk ? '✗ ไม่พอ' : `⚠ น้ำต้อง > ${fm(r.minpc)}%`}</text>` + T(300, 232, `ต้องมี ${fm(r.need, 1)} m³`, 'end');
     el.setAttribute('viewBox', '0 0 320 248');
     return;
   }
@@ -1421,7 +1421,7 @@ $('cv').onclick = () => { const t = $('cv').textContent.replace(/,/g, ''); navig
 $('hb').onclick = () => { $('hist').hidden = false; $('hx').focus(); };
 $('hx').onclick = () => { $('hist').hidden = true; };
 // เวอร์ชันแอป: แก้เลขและวันที่ตรงนี้เมื่อออกรุ่นใหม่
-const APP_VERSION = '1.1.0', APP_DATE = '24 ธ.ค. 2026';
+const APP_VERSION = '1.1.1', APP_DATE = '24 ธ.ค. 2026';
 $('abv').textContent = APP_VERSION; $('abd').textContent = APP_DATE;
 $('abt').onclick = () => { $('about').hidden = false; $('abx').focus(); };
 $('abx').onclick = () => { $('about').hidden = true; $('abt').focus(); };
@@ -2158,7 +2158,9 @@ function drawWater(x, pr, t, o) {
   const label = (z, text, bold) => { const a = pr([gx, gy, z]); x.font = `${bold ? '700 13px' : '10px'} sans-serif`; x.lineWidth = 3; x.strokeStyle = 'rgba(255,255,255,.9)'; x.strokeText(text, a[0] + 7, a[1] + 4); x.fillStyle = bold ? '#c02a1e' : '#3b4470'; x.fillText(text, a[0] + 7, a[1] + 4); };
   line([[gx, gy, 0], [gx, gy, hc]], '#c02a1e', 2.5);
   for (let z = 0; z <= hc; z += 250) { const a = pr([gx, gy, z]); x.beginPath(); x.moveTo(a[0] - (z % 500 ? 3 : 6), a[1]); x.lineTo(a[0], a[1]); x.strokeStyle = '#c02a1e'; x.lineWidth = 1.5; x.stroke(); if (!(z % 500) && Math.abs(z - h) > 180 && Math.abs(pr([gx, gy, 500])[1] - pr([gx, gy, 0])[1]) > 13) label(z, fm(z)); }
-  label(h, `▶ ${fm(h)} mm · ${fm(t.V, 2)} m³`, true);
+  const wq = P.find(a => a.id === 'ugfp'), mp = numVals(wq, valsOf(wq)).v.minpc;
+  label(h, `${t.pc > mp + 1e-6 ? '▶' : '⚠'} ${fm(h)} mm · ${fm(t.V, 2)} m³${t.pc > mp + 1e-6 ? '' : ` · ต่ำ ต้อง > ${fm(mp)}%`}`, true);
+  const zm = hc * mp / 100, m0 = pr([gx, gy, zm]); x.beginPath(); x.moveTo(m0[0] - 14, m0[1]); x.lineTo(m0[0] + 6, m0[1]); x.strokeStyle = '#e8780a'; x.lineWidth = 2.5; x.stroke();
   // เส้นขอบผนังนอก พื้นบน และพื้นล่าง
   const { w, b } = t, ring = (a, z, L, W) => [[a, a, z], [L, a, z], [L, W, z], [a, W, z], [a, a, z]], ink = 'rgba(74,82,117,.75)';
   for (const z of [-b.t, 0, hc, w.H]) line(ring(0, z, w.L, w.W), ink, 1);
@@ -2168,13 +2170,24 @@ function drawWater(x, pr, t, o) {
     const q = P.find(a => a.id === 'ugfp'), fv = numVals(q, valsOf(q)).v, r = fireOf(fv);
     // ระบบอยู่นอกบ่อ (ข้างผนังด้านไกล) : พื้นอาคารระดับเดียวกับหลังพื้นบน ; บ่อมีเฉพาะท่อดูด
     const n = Math.min(Math.max(Math.round(fv.n), 0), 40), per = Math.ceil(n / 2), zT = w.H, zP = w.H + 1900;
-    const xp = w.L * .06, yA = -w.W * .55, yB = -w.W * 1.15, yPump = -w.W * .25, xs = w.L * .36;
-    line([[xs, w.W * .3, -b.t], [xs, w.W * .3, zT + 350], [xs, yPump, zT + 350], [xp, yPump, zT + 350], [xp, yPump, zP]], '#d0342c', 3);
+    const xp = w.L * .06, yA = -w.W * 1.25, yB = -w.W * 1.85, yPump = -w.W * .6, xs = w.L * .36;
+    const pc = $('sprc').value, bend = $('sprr').checked;
+    // ท่อ: มุมโค้ง = แทนจุดหักด้วยเส้นโค้งรัศมีไม่เกิน 450 mm
+    const pipe = (pts, width) => {
+      if (!bend) return line(pts, pc, width);
+      const out = [pts[0]], to = (a, c, d) => { const len = Math.hypot(c[0] - a[0], c[1] - a[1], c[2] - a[2]), f = Math.min(d, len / 2) / (len || 1); return a.map((v, k) => v + (c[k] - v) * f); };
+      for (let i = 1; i < pts.length - 1; i++) {
+        const p = to(pts[i], pts[i - 1], 450), q = to(pts[i], pts[i + 1], 450);
+        for (let j = 0; j <= 8; j++) { const t = j / 8; out.push(pts[i].map((v, k) => p[k] * (1 - t) * (1 - t) + 2 * v * t * (1 - t) + q[k] * t * t)); }
+      }
+      out.push(pts[pts.length - 1]); line(out, pc, width);
+    };
+    pipe([[xs, w.W * .3, -b.t], [xs, w.W * .3, zT + 350], [xs, yPump, zT + 350], [xp, yPump, zT + 350], [xp, yPump, zP]], 3);
     const pump = pr([xs, yPump, zT + 350]);
-    x.beginPath(); x.arc(pump[0], pump[1], 7, 0, 7); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = '#d0342c'; x.lineWidth = 3; x.stroke();
-    line([[xp, yPump, zP], [xp, yB, zP]], '#d0342c', 3);
+    x.beginPath(); x.arc(pump[0], pump[1], 7, 0, 7); x.fillStyle = '#fff'; x.fill(); x.strokeStyle = pc; x.lineWidth = 3; x.stroke();
+    pipe([[xp, yPump, zP], [xp, yB, zP], [w.L * .95, yB, zP]], 3);
+    pipe([[xp, yA, zP], [w.L * .95, yA, zP]], 2);
     [yB, yA].forEach((y, row) => {
-      line([[xp, y, zP], [w.L * .95, y, zP]], '#d0342c', 2);
       const cnt = row ? n - per : per;
       for (let i = 0; i < cnt; i++) {
         const hx = w.L * (.14 + .8 * i / Math.max(per - 1, 1)), seed = i * 7.31 + row * 3.7;
@@ -2185,7 +2198,7 @@ function drawWater(x, pr, t, o) {
         }
       }
     });
-    const tag = pr([w.L * .3, yB, zP + 450]), text = `ปั๊ม ${fm(fv.pump)} gpm · ${fm(n)} หัว · น้ำ${r.ok ? '✓ พอ' : '✗ ไม่พอ'}`;
+    const tag = pr([w.L * .3, yB, zP + 450]), text = `ปั๊ม ${fm(fv.pump)} gpm · ${fm(n)} หัว · ${r.ok ? 'น้ำ✓ พอ' : r.lvOk ? 'น้ำ✗ ไม่พอ' : `⚠ น้ำ ${fm(t.pc, 1)}% ต้อง > ${fm(r.minpc)}%`}`;
     x.font = '700 12px sans-serif'; x.lineWidth = 3; x.strokeStyle = 'rgba(255,255,255,.9)'; x.strokeText(text, tag[0], tag[1]); x.fillStyle = r.ok ? '#15803d' : '#c02a1e'; x.fillText(text, tag[0], tag[1]);
   }
   if (!still && !waterRaf) waterRaf = requestAnimationFrame(() => { waterRaf = 0; if (!$('sum').hidden && V3.sc && V3.sc.B.water) draw3d(); });
@@ -2200,7 +2213,7 @@ function draw3d() {
   const all = [];
   for (const b of [...sc.B, ...sc.F]) all.push(b.o, [b.o[0] + b.s[0], b.o[1] + b.s[1], b.o[2] + b.s[2]]);
   for (const l of sc.Lns) all.push(...l.pts);
-  if (sc.B.water && $('spr').checked) { const w = sc.B.water.w; all.push([0, -w.W * 1.3, w.H + 2000], [w.L, -w.W * 1.3, 0]); }
+  if (sc.B.water && $('spr').checked) { const w = sc.B.water.w; all.push([0, -w.W * 2, w.H + 2000], [w.L, -w.W * 2, 0]); }
   const mn = [0, 1, 2].map(i => Math.min(...all.map(p => p[i]))), mx = [0, 1, 2].map(i => Math.max(...all.map(p => p[i])));
   const c0 = [0, 1, 2].map(i => (mn[i] + mx[i]) / 2), span = Math.max(...[0, 1, 2].map(i => mx[i] - mn[i])) || 1;
   const cy = Math.cos(V3.yaw), sy = Math.sin(V3.yaw), cp = Math.cos(V3.pitch), sp = Math.sin(V3.pitch);
@@ -2213,6 +2226,7 @@ function draw3d() {
     return [W / 2 + x1 * k + V3.pan[0], H / 2 - (Z * cp - y1 * sp) * k + V3.pan[1], y1 * cp + Z * sp];
   };
   $('sprw').hidden = !sc.B.water;
+  $('sprx').hidden = !sc.B.water || !$('spr').checked; $('sprx').style.display = $('sprx').hidden ? 'none' : 'inline-flex';
   if (sc.B.water) { drawWater(x, pr, sc.B.water, { cy, sy, cp, sp, W, H, dpr }); return; }
   const faces = b => {
     const [x0, y0, z0] = b.o, [dx, dy, dz] = b.s, P = (i, j, l) => [x0 + i * dx, y0 + j * dy, z0 + l * dz];
@@ -2352,6 +2366,14 @@ function draw3d() {
   $('spin').onchange = () => { S.spin = $('spin').checked; save(); spinGo(); };
   try { $('spr').checked = localStorage.getItem('math-3d-spr') !== '0'; } catch (e) {}
   $('spr').onchange = () => { try { localStorage.setItem('math-3d-spr', $('spr').checked ? '1' : '0'); } catch (e) {} draw3d(); };
+
+  try { $('sprr').checked = localStorage.getItem('math-3d-sprr') !== '0'; $('sprc').value = localStorage.getItem('math-3d-sprc') || '#d0342c'; } catch (e) {}
+  $('sprr').onchange = () => { try { localStorage.setItem('math-3d-sprr', $('sprr').checked ? '1' : '0'); } catch (e) {} draw3d(); };
+  const sprPick = () => $('sprsw').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === $('sprc').value));
+  $('sprc').oninput = () => { try { localStorage.setItem('math-3d-sprc', $('sprc').value); } catch (e) {} sprPick(); draw3d(); };
+  $('sprsw').innerHTML = ACI.map(([name, c], i) => `<button type="button" data-c="${c}" style="background:${c}" title="${i + 1} ${name}" aria-label="สี ${i + 1} ${name}"></button>`).join('');
+  $('sprsw').onclick = e => { const b = e.target.closest('button'); if (b) { $('sprc').value = b.dataset.c; $('sprc').oninput(); } };
+  sprPick();
   $('spd').onchange = () => { S.spd = parseFloat($('spd').value) || 1; save(); };
   $('zres').onclick = () => { Object.assign(V3, { yaw: -0.65, pitch: 0.45, zoom: 1, pan: [0, 0] }); draw3d(); };
   if (typeof ResizeObserver !== 'undefined') { const v3ro = new ResizeObserver(() => draw3d()); v3ro.observe(cv); }
